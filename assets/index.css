@@ -249,3 +249,13 @@ details.map {
     font-size: 48px;
   }
 }
+.single-label {
+  display: inline-block;
+  padding: 2px 7px;
+  background: #e5efe9;
+  color: #1c574a;
+  border-radius: 4px;
+  font: 600 12px/1.5 system-ui;
+  text-transform: none;
+  letter-spacing: normal;
+}

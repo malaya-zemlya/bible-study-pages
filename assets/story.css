@@ -1,0 +1,87 @@
+body.story {
+  display: block;
+  height: auto;
+  --size: clamp(19px, 1.65vw, 23px);
+}
+.story header {
+  background: var(--page);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.story .kicker {
+  display: block;
+}
+.story main,
+.story footer {
+  width: min(760px, 91%);
+  margin: auto;
+  overflow: visible;
+}
+.story main {
+  padding: clamp(20px, 5vw, 48px) 0;
+}
+.story-meta {
+  color: var(--red);
+  font: 650 12px/1.4 system-ui;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.story .text {
+  padding: 18px 0 0;
+  overflow: visible;
+  line-height: 1.75;
+}
+.story .unit {
+  cursor: text;
+}
+.story section {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.story h2 {
+  min-height: 0;
+  border: 0;
+  text-align: left;
+  font-size: 26px;
+  padding: 0 0 6px;
+}
+.story section p {
+  max-width: 74ch;
+  color: var(--faint);
+  margin: 8px 0 12px;
+}
+.story ul {
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.story li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.story li p {
+  margin: 5px 0;
+}
+.story li a {
+  font-weight: 600;
+}
+.story footer {
+  display: block;
+  padding: 18px 0 32px;
+  background: transparent;
+  overflow-wrap: anywhere;
+}
+.story footer nav {
+  display: flex;
+  justify-content: space-between;
+}
+.story details {
+  margin-top: 18px;
+  color: var(--faint);
+  font-size: 13px;
+}
+.story summary {
+  cursor: pointer;
+}
