@@ -1,0 +1,34 @@
+#grid .entry {
+  cursor: pointer;
+}
+#grid .ref {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#grid.fine .bit {
+  text-decoration: underline dotted #a1aea2;
+  text-underline-offset: 0.22em;
+}
+#grid .lit {
+  background: #ffe6a0;
+  box-shadow: 0 0 0 0.06em #ffe6a0;
+}
+#grid .lit.source {
+  background: #bce6d4;
+  box-shadow: 0 0 0 0.06em #bce6d4;
+}
+#grid .entry:has(.lit) {
+  background: #faf8f0;
+}
+#grid .entry .bit {
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+#grid .entry .bit.lit {
+  text-decoration: none;
+}
+#bar #release {
+  background: var(--pine);
+  color: white;
+}

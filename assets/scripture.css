@@ -1,0 +1,74 @@
+/* The Hebrew and Greek scripture excerpts are editorial parallels. */
+body[data-lang='en'] .unit > [lang='he'] {
+  display: none;
+}
+body[data-lang='grc'] [data-code='HB'] .text p {
+  direction: rtl;
+  text-align: right;
+}
+[lang='he'] {
+  font-family: 'Times New Roman', 'Noto Serif Hebrew', serif;
+  line-height: 1.85;
+  font-size: 1.15em;
+}
+[lang='he'] sup {
+  margin-inline: 0.12em 0.35em;
+}
+[lang='he'] rt {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.interlinear [lang='he'] ruby {
+  line-height: 1.55;
+}
+.interlinear [lang='he'] rt {
+  font-size: clamp(12px, 0.64em, 16px);
+}
+.section:first-child {
+  border: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+article:nth-of-type(n + 5) .text {
+  background: #fbf5eb;
+}
+article:nth-of-type(n + 5) h2 {
+  background: #f6eee1;
+}
+.spread h2 {
+  height: 92px;
+}
+@media (max-width: 1150px) {
+  .spread h2 {
+    font-size: 21px;
+  }
+  .spread h2 small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .spread h2 {
+    height: 75px;
+  }
+}
+.greek[lang='he'] {
+  text-align: right;
+  font-size: clamp(20px, 1.55vw, 26px);
+  line-height: 1.75;
+}
+@media (max-width: 1079px) {
+  #grid {
+    min-width: 1110px;
+  }
+  #bar,
+  header,
+  footer {
+    position: sticky;
+    left: 0;
+    max-width: 100vw;
+  }
+  header,
+  footer {
+    position: relative;
+  }
+}

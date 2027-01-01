@@ -34,6 +34,13 @@ section{scroll-margin-top:18px}
 .rule,.number{font:650 12px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:var(--copper)}
 .rule{gap:18px;color:var(--green);margin-bottom:18px}
 .rule::after{content:"";height:1px;flex:1;background:var(--edge)}
+.chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 24px}
+.chapter{display:flex;flex-direction:column;background:#fffdf8;border:1px solid var(--edge);border-radius:12px;padding:clamp(20px,2.5vw,32px);color:var(--ink);text-decoration:none}
+.chapter h3{display:flex;align-items:center;justify-content:space-between;font-size:clamp(34px,3.5vw,44px)}
+.chapter h3 span{font:26px system-ui;color:var(--green)}
+.chapter p{color:var(--muted);margin-bottom:21px}
+.chapter small{margin-top:auto;padding-top:15px;border-top:1px solid var(--edge);font-weight:600;color:var(--green)}
+.chapter:hover,.chapter:focus-visible{border-color:var(--green);background:#f2f6ed}
 .study{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(290px,1fr);align-items:stretch;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:#fffdf8}
 .copy{padding:clamp(26px,4vw,50px)}
 .number{display:flex;gap:13px;align-items:center}
@@ -57,6 +64,7 @@ h3{font-size:clamp(33px,4vw,50px);margin:12px 0 15px}
 .columns p+p{margin-top:12px}
 footer{border-top:1px solid var(--edge);color:var(--muted);font-size:14px;padding:24px 0 32px}
 @media(max-width:780px){
+ .chapters{grid-template-columns:1fr;gap:12px}.chapter p{margin-bottom:14px}
  .study{grid-template-columns:1fr}.emblem{grid-row:1;padding:0}.emblem svg{width:210px}
  .columns,.example{grid-template-columns:1fr}.example{gap:5px}.intro{padding:38px 0}
  .intro p,.copy p{font-size:16px}.copy{padding:26px 22px 30px}
@@ -79,11 +87,30 @@ footer{border-top:1px solid var(--edge);color:var(--muted);font-size:14px;paddin
 <h1>The Synoptic Problem</h1>
 <p>Why do Matthew, Mark and Luke sometimes agree word for word and sometimes tell the same story differently? These studies compare the Greek accounts side by side, including John wherever the stories overlap.</p>
 </div>
-<section id="studies" aria-labelledby="study-title"><h2 class="rule" id="study-title">Studies</h2>
+<section id="studies" aria-labelledby="study-title"><h2 class="rule" id="study-title">The Gospel of Mark</h2>
+<div class="chapters">
+<a class="chapter" href="mark1/index.html">
+<div class="number">11 studies</div>
+<h3>Mark 1 <span aria-hidden="true">→</span></h3>
+<p>John’s voice in the wilderness, the baptism of Jesus and the first disciples. Compare the opening quotations with the Hebrew and the Septuagint.</p>
+<small>Mark 1:1–45</small></a>
+<a class="chapter" href="mark2/index.html">
+<div class="number">5 studies</div>
+<h3>Mark 2 <span aria-hidden="true">→</span></h3>
+<p>From a crowded house to the Sabbath grainfields. Follow the disputes over forgiveness, table fellowship, fasting and the law.</p>
+<small>Mark 2:1–28</small></a>
+<a class="chapter" href="mark3/index.html">
+<div class="number">6 studies</div>
+<h3>Mark 3 <span aria-hidden="true">→</span></h3>
+<p>A healing on the Sabbath, the choice of the Twelve and a family at the door. Compare the lists of names and the order in which they appear.</p>
+<small>Mark 3:1–35</small></a>
+</div>
+</section>
+<section aria-labelledby="topic-title"><h2 class="rule" id="topic-title">Studies by topic</h2>
 <article>
 <div class="study">
 <div class="copy">
-<div class="number">Study 01</div>
+<div class="number">Matthew · Mark · Luke · John</div>
 <h3>The six feedings</h3>
 <p>All four Gospels recount the feeding of five thousand. Matthew and Mark each tell a second story about four thousand. Read the six accounts together, or compare them one sentence at a time.</p>
 <div class="actions">
@@ -128,7 +155,7 @@ footer{border-top:1px solid var(--edge);color:var(--muted);font-size:14px;paddin
 <p>Grammar, speakers and changes in the story guide the divisions. Verse numbers help locate a passage. A phrase can correspond to more than one place in another account.</p>
 <p>Text embeddings suggest possible matches. The proposed links also take account of the Greek wording, the action and its place in the narrative. A match alone cannot tell us who used whose text.</p></div>
 <div id="sources"><h3>Text and translation</h3>
-<p>The Greek comes from the <a href="https://github.com/Faithlife/SBLGNT">SBL Greek New Testament</a> with linguistic data from <a href="https://github.com/Clear-Bible/macula-greek/">MACULA Greek</a>. Both sources are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each study includes full credits.</p>
+<p>The Gospel text comes from the <a href="https://github.com/Faithlife/SBLGNT">SBL Greek New Testament</a> with linguistic data from <a href="https://github.com/Clear-Bible/macula-greek/">MACULA Greek</a>. Both sources are used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="mark1/john/index.html#ravines">John in the wilderness</a> also includes Hebrew and Septuagint excerpts. See each study for credits and terms.</p>
 <p>English follows the sense of the sentence. The <a href="six-feedings/index.html?view=interlinear#approach">interlinear view of Luke 9:12 and its parallels</a> keeps Greek word order and places an English gloss under each word. Glosses are adapted from the Berean Interlinear Bible via MACULA. Translations, gloss edits and alignment notes were prepared with AI assistance.</p></div>
 </div></section>
 </main>

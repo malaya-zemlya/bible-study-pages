@@ -1,0 +1,22 @@
+﻿Study,Source,Target,Top candidate,Cosine,First same-row rank
+opening,Mk.1-5,Mt,Mt.1-8,0.5755086,1
+opening,Mk.1-5,Lk,Lk.12-23,0.3278499,2
+opening,Mk.1-5,Jn,Jn.1-17,0.4652694,1
+opening,Mt.1-8,Mk,Mk.1-5,0.5755086,1
+opening,Mt.1-8,Lk,Lk.12-23,0.2535023,2
+opening,Mt.1-8,Jn,Jn.1-17,0.3436587,1
+opening,Lk.1-11,Mk,Mk.1-5,0.300359,1
+opening,Lk.1-11,Mt,Mt.1-8,0.2459622,1
+opening,Lk.1-11,Jn,Jn.1-17,0.2902747,1
+opening,Lk.12-23,Mk,Mk.1-5,0.3278499,
+opening,Lk.12-23,Mt,Mt.1-8,0.2535023,
+opening,Lk.12-23,Jn,Jn.1-17,0.439672,
+opening,Lk.24-34,Mk,Mk.1-5,0.2883472,
+opening,Lk.24-34,Mt,Mt.1-8,0.2357556,
+opening,Lk.24-34,Jn,Jn.1-17,0.3131611,
+opening,Lk.35-42,Mk,Mk.1-5,0.2571975,
+opening,Lk.35-42,Mt,Mt.1-8,0.2351047,
+opening,Lk.35-42,Jn,Jn.1-17,0.278928,
+opening,Jn.1-17,Mk,Mk.1-5,0.4652694,1
+opening,Jn.1-17,Mt,Mt.1-8,0.3436587,1
+opening,Jn.1-17,Lk,Lk.12-23,0.439672,3

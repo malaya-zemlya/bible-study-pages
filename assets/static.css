@@ -1,0 +1,7 @@
+#bar,
+.help {
+  display: none;
+}
+thead th {
+  top: 0;
+}

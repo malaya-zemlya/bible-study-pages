@@ -1,0 +1,52 @@
+.layers {
+  display: inline-flex;
+  gap: 2px;
+  background: #ebe8de;
+  padding: 3px;
+  border-radius: 7px;
+}
+.layers button {
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  border-radius: 5px;
+  font: 600 13px system-ui;
+}
+.layers button[aria-pressed='true'] {
+  background: #165949;
+  color: white;
+}
+.layers button:hover:not([aria-pressed='true']) {
+  background: #fffdf8;
+}
+#layerNote {
+  font-size: 13px;
+  color: #465e55;
+}
+#bar [hidden] {
+  display: none;
+}
+.unit.assigned {
+  text-decoration: underline dotted #a9b7ac;
+  text-underline-offset: 0.22em;
+}
+.interlinear .unit.assigned ruby {
+  border-bottom: 1px dotted #849b90;
+}
+@media (min-width: 900px) {
+  #explore {
+    max-width: 255px;
+  }
+}
+@media (max-width: 680px) {
+  .layers button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  #reason {
+    font-size: 11px;
+  }
+  #bar {
+    gap: 5px 10px;
+  }
+}

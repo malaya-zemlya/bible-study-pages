@@ -1,0 +1,33 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --page: #fbf9f2;
+  --ink: #242d28;
+  --faint: #56625c;
+  --line: #dbd8cc;
+  --green: #1c5b4b;
+  --red: #90482e;
+  --gold: #ffe6a0;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: system-ui, sans-serif;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #d37738;
+  outline-offset: 1px;
+}
