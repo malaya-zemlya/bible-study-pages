@@ -1,0 +1,35 @@
+/* Two groups within a single reader. */
+.spread {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.band {
+  font-weight: 650;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 0;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--green);
+  background: #e8efe8;
+  grid-column: span 4;
+}
+.band.second {
+  color: var(--red);
+  background: #f2e8dc;
+  grid-column: span 2;
+}
+@media (max-width: 680px), (max-height: 520px) {
+  .band {
+    display: none;
+  }
+  .spread {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  article h2 small::after {
+    content: '  ·  ' attr(data-group);
+  }
+}

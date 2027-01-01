@@ -31,3 +31,38 @@ select {
   outline: 3px solid #d37738;
   outline-offset: 1px;
 }
+
+dialog {
+  overflow-wrap: anywhere;
+  max-height: 86vh;
+  overflow: auto;
+  padding: 12px 15px;
+  background: var(--page);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font:
+    13px/1.4 system-ui,
+    sans-serif;
+}
+dialog::backdrop {
+  background: #152b2366;
+}
+dialog h2 {
+  font: normal 1.25rem/1.15 var(--serif);
+  letter-spacing: -0.02em;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+  margin: 2px 0 8px;
+}
+dialog h3 {
+  font:
+    600 13px/1.4 system-ui,
+    sans-serif;
+  margin: 10px 0 4px;
+}
+dialog p {
+  margin: 5px 0;
+}

@@ -233,21 +233,7 @@ footer {
   overflow-wrap: anywhere;
 }
 dialog {
-  width: min(750px, 95vw);
-  max-height: 86vh;
-  overflow: auto;
-  padding: 24px;
-  background: #fffefb;
-  color: inherit;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-dialog::backdrop {
-  background: #0b261f73;
-}
-dialog h2 {
-  font: normal 26px Georgia;
-  margin: 5px 0 12px;
+  width: min(790px, 95vw);
 }
 .close {
   float: right;
@@ -255,8 +241,8 @@ dialog h2 {
 }
 .match {
   border-top: 1px solid var(--line);
-  margin-top: 12px;
-  padding-top: 10px;
+  margin-top: 7px;
+  padding-top: 6px;
 }
 .link {
   font-size: 12px;
@@ -273,7 +259,7 @@ dialog h2 {
   font-size: 13px;
 }
 .match .greek {
-  font-size: 18px;
+  font-size: 1rem;
 }
 summary {
   cursor: pointer;

@@ -319,20 +319,7 @@ footer {
   display: none !important;
 }
 dialog {
-  overflow-wrap: anywhere;
-  width: min(470px, 94vw);
-  color: inherit;
-  border: 1px solid var(--line);
-  padding: 24px;
-  background: var(--page);
-  border-radius: 12px;
-}
-dialog::backdrop {
-  background: #152b23a1;
-}
-dialog h2 {
-  text-align: left;
-  padding-top: 0;
+  width: min(620px, 95vw);
 }
 dialog button {
   float: right;
