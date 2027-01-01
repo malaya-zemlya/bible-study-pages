@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="../../assets/reader.css">
 <link rel="stylesheet" href="../../assets/layers.css">
 </head>
-<body data-lang="grc" class="fine" style="--columns:4">
+<body data-lang="grc" class="fine interlinear" style="--columns:4">
 <header>
  <div class="mast">
  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
@@ -17,10 +17,10 @@
  </div>
  <div class="tools">
  <div class="choices" role="group" aria-label="Reading view">
- <button id="grc" aria-pressed="true">Greek</button><button id="interlinear" aria-pressed="false">Interlinear</button><button id="en" aria-pressed="false">English</button>
+ <button id="grc" aria-pressed="false">Greek</button><button id="interlinear" aria-pressed="true">Interlinear</button><button id="en" aria-pressed="false">English</button>
  </div>
  <label><input type="checkbox" checked id="verses">Verses</label>
- <div class="layers" role="group" aria-label="Comparison layer">
+ <div class="layers" role="group" aria-label="Comparison layers">
 <button data-layer="verbal">Verbal</button><button data-layer="narrative">Narrative</button><button data-layer="thematic">Thematic</button></div>
 
  <select id="explore" aria-label="Explore comparisons"><option value="">Explore a phrase…</option></select>
@@ -68,10 +68,10 @@
 <dialog id="guide" aria-labelledby="guide-title">
 <button id="close" class="outline">Close</button>
 <h2 id="guide-title">Reading guide</h2>
-<p>Move over a sentence or part of a sentence. Green marks your selection. Gold marks its reviewed parallels, even when they come earlier or later in another account.</p>
+<p>Move over a sentence or part of a sentence. Turn layers on or off independently. Amber shows verbal links, blue shows narrative links and lavender shows thematic links. Bands of color show where they overlap. A dark underline marks the starting text.</p>
 <p>Click or tap to pin. Select a different passage to change the pin. Click the pinned passage again, press Escape, or use Unpin to resume hovering. Keyboard readers can use Tab and Enter.</p>
 <p>Each column scrolls independently. With <b>Follow matches</b> enabled, pause on a passage to bring hidden parallels into view. On a narrow screen, pin the text and swipe sideways through the columns.</p>
-<p>Follow the change of addressee in the middle of Jesus’ sentence. John’s healing at the pool shares a command with Mark, while the narrative circumstances differ.</p><p>A return to Capernaum opens the scene. The roof, pronouncement and dispute culminate in the man leaving.</p><p>Separate excerpts are labeled by chapter and verse. All columns preserve source order.</p><p>The three layers are independent. Only narrative rows determine the ranking audit.</p><p><b>Verbal</b> follows marked Greek words, including inflected forms and recurring formulas. <b>Narrative</b> connects shared events, circumstances or family relationships. <b>Thematic</b> groups recurring motifs. Choose an item in the menu to isolate it. A single selection has no link in this layer.</p>
+<p>Follow the change of addressee in the middle of Jesus’ sentence. John’s healing at the pool shares a command with Mark, while the narrative circumstances differ.</p><p>A return to Capernaum opens the scene. The roof, pronouncement and dispute culminate in the man leaving.</p><p>Separate excerpts are labeled by chapter and verse. All columns preserve source order.</p><p>The three layers are independent. Only narrative rows determine the ranking audit.</p><p><b>Verbal</b> follows marked Greek words, including inflected forms and recurring formulas. <b>Narrative</b> connects shared events, circumstances or family relationships. <b>Thematic</b> groups recurring motifs. Choose an item in the menu to isolate it. Turn all three off to read without highlighting.</p>
 
 <p><b>Interlinear</b> keeps Greek word order. Read down for the sense of one word. Square brackets mark supplied English. Some Greek words need several English words, and expressions can have a different sense as a whole. Highlights still compare phrases or rows across accounts.</p>
 <p><b>English</b> follows the sense of the sentence and may change the word order.</p>

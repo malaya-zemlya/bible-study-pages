@@ -52,29 +52,29 @@ function entry(k) {
   );
 }
 function render() {
-  const arr =
-    layers && layer !== 'narrative'
-      ? comparisonRows()
-      : $('order').value === 'parallel'
-        ? D.rows
-        : D.natural;
+  const rows = $('order').value === 'parallel' ? D.rows : D.natural;
+  const arr = layers ? comparisonRows(rows) : rows;
   document.querySelectorAll('#grid tbody').forEach((b) => b.remove());
   $('jump').innerHTML = '<option value="">Choose a row</option>';
   arr.forEach((r, i) => {
     const count = r.cols.filter((x) => x.length).length;
     if (
       $('shared').checked &&
-      (layers ? layer === 'narrative' && !links['event-' + r.n] : count < 2)
+      (layers
+        ? r.kind === 'narrative' && Object.keys(layers.narrative).length && !links['event-' + r.n]
+        : count < 2)
     )
       return;
     const tb = document.createElement('tbody');
     tb.id = 'r' + i;
-    const title = pad(r.n) + ' · ' + r.title;
+    if (layers) tb.dataset.kind = r.kind;
+    const title = (layers ? layerLabel(r.kind) + ' ' : '') + pad(r.n) + ' · ' + r.title;
     $('jump').add(new Option(title, tb.id));
     tb.innerHTML =
       '<tr class="band"><th colspan="' +
       D.codes.length +
       '" scope="rowgroup"><div><span class="badge">' +
+      (layers ? '<span class="layer-tag">' + layerLabel(r.kind) + '</span>' : '') +
       pad(r.n) +
       '</span>' +
       r.title +
@@ -99,11 +99,13 @@ function jump(el) {
   el.scrollIntoView({ block: 'start' });
 }
 function go(key) {
-  if (layers) changeLayer('narrative');
+  if (layers && !activeLayers.includes('narrative')) changeLayers([...activeLayers, 'narrative']);
   $('detail').close();
   $('shared').checked = false;
   render();
-  const el = document.querySelector('[data-key="' + key + '"]');
+  const el = document.querySelector(
+    (layers ? 'tbody[data-kind=narrative] ' : '') + '[data-key="' + key + '"]',
+  );
   jump(el.closest('tbody'));
   el.focus({ preventScroll: true });
   if (el.getBoundingClientRect().right > innerWidth || el.getBoundingClientRect().left < 0)
@@ -164,8 +166,8 @@ function inspect(key) {
     '</p><p class="top">' +
     info +
     '</p>';
-  const details = Object.entries(layer === 'verbal' ? D.links : {}).filter(([id, x]) =>
-    x.parts.some((p) => p.parent === key),
+  const details = Object.entries(!layers || activeLayers.includes('verbal') ? D.links : {}).filter(
+    ([id, x]) => x.parts.some((p) => p.parent === key),
   );
   if (details.length) {
     out += layers ? '<h3>Verbal links in this passage</h3>' : '<h3>Phrase links</h3>';
@@ -173,6 +175,7 @@ function inspect(key) {
       out +=
         '<div class="match"><a href="' +
         D.reader +
+        (layers ? '?layer=' + activeLayers.join(',') : '') +
         '#' +
         id +
         '">' +
@@ -241,11 +244,16 @@ for (const id of ['lang', 'order', 'notes', 'shared'])
       (el) =>
         el.getBoundingClientRect().bottom > $('bar').offsetHeight + $('heads').offsetHeight + 10,
     );
-    const key = old?.querySelector('[data-key]')?.dataset.key,
+    const first = old?.querySelector('[data-key]');
+    const key = first?.dataset.key,
       top = scrollY;
     render();
-    if (top > 180 && key)
-      jump(document.querySelector('[data-key="' + key + '"]')?.closest('tbody'));
+    if (top > 180 && key) {
+      const selector = first.dataset.id
+        ? '[data-id="' + first.dataset.id + '"]'
+        : (layers ? 'tbody[data-kind=narrative] ' : '') + '[data-key="' + key + '"]';
+      jump(document.querySelector(selector)?.closest('tbody'));
+    }
   };
 if (!layers) {
   $('jump').onchange = (e) => jump($(e.target.value));

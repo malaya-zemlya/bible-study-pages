@@ -13,22 +13,23 @@ const hostUnit = (el) => el?.closest('.unit');
 const visible = (el) =>
   el.classList.contains('unit') ||
   (el.closest('[lang]').lang === 'en') === (document.body.dataset.lang === 'en');
-const targets = () => (layer === 'verbal' ? bits : units);
+const targets = layers ? [...reader.querySelectorAll('.unit,.bit')] : bits;
 if (!layers)
   for (const [key, item] of Object.entries(links)) $('explore').add(new Option(item.title, key));
 let pinned = null,
   active = null,
   timer,
   selectedLink = '';
-function related(source) {
-  const chosen = selectedLink ? [selectedLink] : ids(source);
-  if (layers && chosen.length !== 1) return source ? [source] : [];
-  if (!chosen.length) return groups.get(source?.dataset.row) || [];
-  return targets().filter((el) => visible(el) && ids(el).some((id) => chosen.includes(id)));
+function related(source, chosen) {
+  if (!chosen.length) {
+    if (layers) return source && activeLayers.length ? [hostUnit(source)] : [];
+    return groups.get(source?.dataset.row) || [];
+  }
+  return targets.filter((el) => visible(el) && ids(el).some((id) => chosen.includes(id)));
 }
 function reveal(source, includeSource = false) {
   const byColumn = new Map();
-  for (const el of related(source)) {
+  for (const el of reader.querySelectorAll('.match')) {
     const panel = el.closest('.text');
     if (!includeSource && panel === source.closest('.text')) continue;
     if (!byColumn.has(panel)) byColumn.set(panel, []);
@@ -37,7 +38,7 @@ function reveal(source, includeSource = false) {
   for (const [panel, parts] of byColumn) {
     const frame = panel.getBoundingClientRect();
     const top = parts[0].getBoundingClientRect().top - frame.top;
-    const bottom = parts[parts.length - 1].getBoundingClientRect().bottom - frame.top;
+    const bottom = Math.max(...parts.map((el) => el.getBoundingClientRect().bottom)) - frame.top;
     if (top >= 3 && bottom <= panel.clientHeight - 3) continue;
     const space = panel.clientHeight - (bottom - top);
     panel.scrollTop += top - Math.max(10, space * 0.4);
@@ -47,12 +48,15 @@ function paint(source) {
   clearTimeout(timer);
   active = source;
   const row = hostUnit(source)?.dataset.row,
-    group = related(source);
-  const keys = selectedLink ? [selectedLink] : ids(source);
+    keys = layers ? comparisonKeys(source) : selectedLink ? [selectedLink] : ids(source),
+    group = related(source, keys);
   const matches = new Set(group.map((el) => el.closest('article')));
   for (const el of [...units, ...bits]) {
     el.classList.toggle('match', group.includes(el));
     el.classList.toggle('from', group.includes(el) && hostUnit(el) === hostUnit(source));
+    if (layers && (group.includes(el) || el.hasAttribute('data-hit'))) {
+      markLayers(el, group.includes(el) ? localKeys(el).filter((k) => keys.includes(k)) : []);
+    }
     if (el.dataset.key) el.setAttribute('aria-pressed', String(el === hostUnit(pinned)));
   }
   for (const col of columns) {
@@ -76,11 +80,12 @@ function paint(source) {
           : '';
     $('explore').value = selectedLink;
   }
-  $('count').textContent = !source
-    ? ''
-    : matches.size === 1
-      ? ' · This ' + D.unit + ' only'
-      : ' · ' + matches.size + ' of ' + columns.length + ' ' + D.unit + 's';
+  $('count').textContent =
+    !source || !matches.size
+      ? ''
+      : matches.size === 1
+        ? ' · This ' + D.unit + ' only'
+        : ' · ' + matches.size + ' of ' + columns.length + ' ' + D.unit + 's';
   if (source && $('follow').checked) {
     if (pinned) reveal(source);
     else timer = setTimeout(() => reveal(source), 240);
@@ -92,7 +97,7 @@ function clear() {
   paint(null);
 }
 function pin(el) {
-  if (el === pinned) {
+  if (el === pinned || (layers && !activeLayers.includes('verbal') && el === hostUnit(pinned))) {
     clear();
     return;
   }
@@ -101,8 +106,9 @@ function pin(el) {
   paint(el);
 }
 function target(e) {
+  if (layers && !activeLayers.length) return null;
   return e.target.closest(
-    (layers ? layer === 'verbal' : $('phrases').checked) ? '.bit,.unit' : '.unit',
+    (layers ? activeLayers.includes('verbal') : $('phrases').checked) ? '.bit,.unit' : '.unit',
   );
 }
 reader.addEventListener('pointerover', (e) => {
@@ -187,12 +193,12 @@ for (const view of views)
     if ($(view).getAttribute('aria-pressed') === 'true') return;
     setView(view);
     const url = new URL(location.href);
-    if (view === 'grc') url.searchParams.delete('view');
+    if (view === 'interlinear' && !$('lineage')) url.searchParams.delete('view');
     else url.searchParams.set('view', view);
     if (location.protocol.startsWith('http')) history.replaceState(null, '', url);
   };
 const requested = new URLSearchParams(location.search).get('view');
-if (views.includes(requested)) setView(requested);
+setView(views.includes(requested) ? requested : 'interlinear');
 window.addEventListener('resize', () => {
   if (pinned) reflow();
 });
@@ -219,10 +225,10 @@ function explore(key) {
     return;
   }
   if (!layers) $('phrases').checked = true;
-  if (layer === 'verbal') document.body.classList.add('fine');
+  if (!layers || activeLayers.includes('verbal')) document.body.classList.add('fine');
   selectedLink = key;
   const first = links[key].parts[0].parent;
-  pinned = targets().find(
+  pinned = targets.find(
     (el) => visible(el) && ids(el).includes(key) && hostUnit(el).dataset.key === first,
   );
   paint(pinned);

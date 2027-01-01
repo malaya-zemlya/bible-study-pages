@@ -1,95 +1,635 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The six feedings · Parallel reader</title>
 <style>
-*{box-sizing:border-box}
-:root{--page:#fbf9f2;--ink:#242d28;--faint:#56625c;--line:#dbd8cc;--green:#1c5b4b;--red:#90482e;--gold:#ffe6a0;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;--size:clamp(17px,1.32vw,23px)}
-body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
-header,footer,.mast,.tools,.state,.nav{display:flex;align-items:center}
-header,footer{justify-content:space-between;padding:14px clamp(14px,2vw,36px);gap:10px 16px;flex-wrap:wrap}
-header{border-bottom:1px solid var(--line)}
-.mast{gap:14px}.mast svg{width:46px;height:46px;color:var(--green)}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
-h1{font-size:clamp(28px,2.45vw,42px);letter-spacing:-.035em}
-.kicker,.band{font-weight:650;font-size:10.5px;text-transform:uppercase;letter-spacing:.17em}
-.kicker{color:var(--green);margin-bottom:3px}
-.tools,.nav{gap:10px;flex-wrap:wrap;font-size:13px}
-.choices{display:inline-flex;background:#efeee7;border-radius:7px;padding:3px}
-button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:0;padding:7px 10px;border-radius:5px}
-button:hover{background:#e9e7dc}
-button[aria-pressed=true]{color:white;background:var(--green)}
-button:focus-visible,a:focus-visible,.unit:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-label{display:flex;gap:6px;align-items:center;padding:6px 3px;cursor:pointer}
-input{width:15px;height:15px;margin:0;accent-color:var(--green)}
-.outline{border:1px solid #c9c8bc}
-select{font:inherit;background:transparent;border:1px solid #c9c8bc;color:inherit;padding:6px;border-radius:5px;max-width:165px}
-a{color:var(--green);text-decoration:underline;text-decoration-color:#94aca1;text-underline-offset:3px}
-main{min-height:0;overflow-x:auto;overflow-y:hidden;scrollbar-color:#bbb9aa transparent;scrollbar-width:thin}
-.spread{height:100%;min-width:1050px;margin:auto;max-width:2300px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr)}
-.band{padding:8px 0;display:flex;gap:13px;align-items:center;justify-content:center;text-align:center;color:var(--green);background:#e8efe8;grid-column:span 4}
-.band::before,.band::after{content:"";height:1px;width:clamp(16px,3vw,60px);background:currentColor;opacity:.35}
-.band.second{color:var(--red);background:#f2e8dc;grid-column:span 2}
-article{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);border-left:1px solid var(--line);--accent:var(--green)}
-article:first-of-type{border-left:0}
-article:nth-of-type(5){border-left:3px double #c9bcaa}
-article:nth-of-type(n+5){--accent:var(--red)}
-h2{position:relative;padding:14px 0 12px;text-align:center;font-size:clamp(22px,1.7vw,31px);color:var(--accent);border-bottom:1px solid var(--line)}
-h2 small{display:block;margin-top:5px;letter-spacing:.045em;font:500 13px/1.25 system-ui,sans-serif;color:var(--faint)}
-h2::after{content:"";height:3px;position:absolute;bottom:-1px;left:22%;width:56%;border-radius:2px;background:transparent}
-article.linked h2::after{background:#d9a329}
-article.origin h2::after{background:var(--green)}
-.text{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#c9c8bd transparent;overscroll-behavior-y:contain;padding:clamp(11px,1.1vw,22px) clamp(10px,1.08vw,22px) 32px;font:var(--size)/1.6 var(--serif);overflow-wrap:break-word}
-.text p{margin:0}.text p+p{margin-top:.62em;text-indent:1em}
-.unit{cursor:pointer;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.bit{border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.fine .bit{text-decoration:underline dotted #a9b7ac;text-underline-offset:.2em;text-decoration-thickness:1px}
-.match{background:var(--gold);box-shadow:0 0 0 .06em var(--gold)}
-.from{background:#bce6d4;box-shadow:0 0 0 .06em #bce6d4}
-.fine .bit.match{text-decoration:none}
-.unit sup{color:var(--red);font:600 .6em/0 system-ui,sans-serif;vertical-align:.65em;margin-right:.28em;user-select:none}
-body[data-lang=grc] .unit>[lang=en],body[data-lang=en] .unit>[lang=grc],body.clean sup,rt{display:none}
-ruby{display:inline}
-.interlinear .text p{text-indent:0}
-.interlinear .text p+p{margin-top:.85em}
-.interlinear ruby{display:inline-block;vertical-align:top;text-align:center;max-width:100%;margin:0 .1em .6em;line-height:1.35;border-radius:3px;padding:.06em .05em .12em}
-.interlinear rt{display:block;font:clamp(12px,.73em,16px)/1.3 system-ui,sans-serif;color:#425f55;text-align:center;max-width:10em;margin:.12em auto 0;text-wrap:balance}
-.interlinear .bit,.interlinear .match{background:none;box-shadow:none;text-decoration:none}
-.interlinear.fine .bit ruby{border-bottom:1px dotted #849b90}
-.interlinear .match ruby{background:var(--gold);border-color:transparent}
-.interlinear .from ruby{background:#bce6d4}
-.interlinear ruby:hover rt{color:var(--ink)}
-footer{border-top:1px solid var(--line);padding-block:11px;background:#f2f0e8;min-height:58px}
-.state{gap:10px;flex:1;min-width:0}
-#mode{font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:650;color:var(--green);white-space:nowrap}
-#reason{display:block;color:var(--faint);font-size:12px}
-#title{font-size:14px;font-weight:550}
-#count{color:var(--faint);font-size:13px}
-#release{font-weight:600;color:var(--green);padding:6px 8px;white-space:nowrap}
-#release:disabled{visibility:hidden}
-[hidden]{display:none!important}
-dialog{overflow-wrap:anywhere;width:min(470px,94vw);color:inherit;border:1px solid var(--line);padding:24px;background:var(--page);border-radius:12px}
-dialog::backdrop{background:#152b23a1}
-dialog h2{text-align:left;padding-top:0}dialog button{float:right}
-@media(max-width:1049px){
-header,footer{padding:10px 14px}.mast svg{width:32px;height:32px}.spread{min-width:1260px}
-.tools,.nav{gap:7px}.nav{margin-left:auto}.state{flex-basis:100%}.text{font-size:18px}
-.band{justify-content:start;padding-left:16px}.band::before,.band::after{display:none}
-article h2 small::after{content:"  ·  5,000"}article:nth-of-type(n+5) h2 small::after{content:"  ·  4,000"}
+* {
+  box-sizing: border-box;
 }
-@media(max-width:680px){
-.kicker,.band,.mast svg{display:none}.spread{grid-template-rows:minmax(0,1fr);min-width:max(1320px,495vw)}
-h1{font-size:26px}.tools{font-size:12px;gap:4px 8px}.tools button{padding:7px}
-h2{font-size:22px;padding:9px 0}h2 small{margin-top:3px}.text{padding:13px 14px}
-#mode{display:none}#title,#count{font-size:12px}.state{gap:6px}.state div{flex:1}
-footer{gap:5px}#release:disabled{display:none}
+:root {
+  --page: #fbf9f2;
+  --ink: #242d28;
+  --faint: #56625c;
+  --line: #dbd8cc;
+  --green: #1c5b4b;
+  --red: #90482e;
+  --gold: #ffe6a0;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
 }
-@media(max-height:520px){header,footer{padding-block:4px}.kicker,.band,.mast svg{display:none}.spread{grid-template-rows:minmax(0,1fr)}h2{padding:5px;font-size:19px}h2 small{display:inline}footer{min-height:36px}}
-@media print{@page{size:A3 landscape;margin:10mm}body,main,.text{display:block;height:auto;overflow:visible}header{display:block}.tools,footer,dialog{display:none}.spread{height:auto;min-width:0}.text{font-size:11.5pt;padding:10px}article{display:block}.unit.match,.unit.from{background:transparent;box-shadow:none}}
-</style></head>
-<body data-lang="grc" class="fine">
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--page);
+  font-family: system-ui, sans-serif;
+}
+a {
+  color: var(--green);
+  text-underline-offset: 3px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #d37738;
+  outline-offset: 1px;
+}
+</style>
+<style>
+:root {
+  --size: clamp(17px, 1.32vw, 23px);
+}
+body {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  font:
+    14px/1.45 system-ui,
+    sans-serif;
+}
+header,
+footer,
+.mast,
+.tools,
+.state,
+.nav {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 14px clamp(14px, 2vw, 36px);
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+header {
+  border-bottom: 1px solid var(--line);
+}
+.mast {
+  gap: 14px;
+}
+.mast svg {
+  width: 46px;
+  height: 46px;
+  color: var(--green);
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 2.45vw, 42px);
+  letter-spacing: -0.035em;
+}
+.kicker {
+  font-weight: 650;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+.kicker {
+  color: var(--green);
+  margin-bottom: 3px;
+}
+.tools,
+.nav {
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.choices {
+  display: inline-flex;
+  background: #efeee7;
+  border-radius: 7px;
+  padding: 3px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 7px 10px;
+  border-radius: 5px;
+}
+button:hover {
+  background: #e9e7dc;
+}
+button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+button:focus-visible,
+a:focus-visible,
+.unit:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 6px 3px;
+  cursor: pointer;
+}
+input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--green);
+}
+.outline {
+  border: 1px solid #c9c8bc;
+}
+select {
+  font: inherit;
+  background: transparent;
+  border: 1px solid #c9c8bc;
+  color: inherit;
+  padding: 6px;
+  border-radius: 5px;
+  max-width: 165px;
+}
+a {
+  color: var(--green);
+  text-decoration: underline;
+  text-decoration-color: #94aca1;
+  text-underline-offset: 3px;
+}
+main {
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-color: #bbb9aa transparent;
+  scrollbar-width: thin;
+}
+.spread {
+  height: 100%;
+  min-width: 0;
+  margin: auto;
+  max-width: 2300px;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+article {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-left: 1px solid var(--line);
+  --accent: var(--green);
+}
+article:first-of-type {
+  border-left: 0;
+}
+article:nth-of-type(5) {
+  border-left: 3px double #c9bcaa;
+}
+article:nth-of-type(n + 5) {
+  --accent: var(--red);
+}
+h2 {
+  position: relative;
+  padding: 14px 0 12px;
+  text-align: center;
+  font-size: clamp(22px, 1.7vw, 31px);
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+}
+h2 small {
+  display: block;
+  margin-top: 5px;
+  letter-spacing: 0.045em;
+  font:
+    500 13px/1.25 system-ui,
+    sans-serif;
+  color: var(--faint);
+}
+h2::after {
+  content: '';
+  height: 3px;
+  position: absolute;
+  bottom: -1px;
+  left: 22%;
+  width: 56%;
+  border-radius: 2px;
+  background: transparent;
+}
+article.linked h2::after {
+  background: #d9a329;
+}
+article.origin h2::after {
+  background: var(--green);
+}
+.text {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c9c8bd transparent;
+  overscroll-behavior-y: contain;
+  padding: clamp(11px, 1.1vw, 22px) clamp(10px, 1.08vw, 22px) 32px;
+  font: var(--size)/1.6 var(--serif);
+  overflow-wrap: break-word;
+}
+.text p {
+  margin: 0;
+}
+.text p + p {
+  margin-top: 0.62em;
+  text-indent: 1em;
+}
+.unit {
+  cursor: pointer;
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.bit {
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.fine .bit {
+  text-decoration: underline dotted #a9b7ac;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.match {
+  background: var(--gold);
+  box-shadow: 0 0 0 0.06em var(--gold);
+}
+.from {
+  background: #bce6d4;
+  box-shadow: 0 0 0 0.06em #bce6d4;
+}
+.fine .bit.match {
+  text-decoration: none;
+}
+.unit sup {
+  color: var(--red);
+  font:
+    600 0.6em/0 system-ui,
+    sans-serif;
+  vertical-align: 0.65em;
+  margin-right: 0.28em;
+  user-select: none;
+}
+body[data-lang='grc'] .unit > [lang='en'],
+body[data-lang='en'] .unit > [lang='grc'],
+body.clean sup,
+rt {
+  display: none;
+}
+ruby {
+  display: inline;
+}
+.interlinear .text p {
+  text-indent: 0;
+}
+.interlinear .text p + p {
+  margin-top: 0.85em;
+}
+.interlinear ruby {
+  display: inline-block;
+  vertical-align: top;
+  text-align: center;
+  max-width: 100%;
+  margin: 0 0.1em 0.6em;
+  line-height: 1.35;
+  border-radius: 3px;
+  padding: 0.06em 0.05em 0.12em;
+}
+.interlinear rt {
+  display: block;
+  font:
+    clamp(12px, 0.73em, 16px)/1.3 system-ui,
+    sans-serif;
+  color: #425f55;
+  text-align: center;
+  max-width: 10em;
+  margin: 0.12em auto 0;
+  text-wrap: balance;
+}
+.interlinear .bit,
+.interlinear .match {
+  background: none;
+  box-shadow: none;
+  text-decoration: none;
+}
+.interlinear.fine .bit ruby {
+  border-bottom: 1px dotted #849b90;
+}
+.interlinear .match ruby {
+  background: var(--gold);
+  border-color: transparent;
+}
+.interlinear .from ruby {
+  background: #bce6d4;
+}
+.interlinear ruby:hover rt {
+  color: var(--ink);
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 11px;
+  background: #f2f0e8;
+  min-height: 58px;
+}
+.state {
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+#mode {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--green);
+  white-space: nowrap;
+}
+#reason {
+  display: block;
+  color: var(--faint);
+  font-size: 12px;
+}
+#title {
+  font-size: 14px;
+  font-weight: 550;
+}
+#count {
+  color: var(--faint);
+  font-size: 13px;
+}
+#release {
+  font-weight: 600;
+  color: var(--green);
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+#release:disabled {
+  visibility: hidden;
+}
+[hidden] {
+  display: none !important;
+}
+dialog {
+  overflow-wrap: anywhere;
+  width: min(470px, 94vw);
+  color: inherit;
+  border: 1px solid var(--line);
+  padding: 24px;
+  background: var(--page);
+  border-radius: 12px;
+}
+dialog::backdrop {
+  background: #152b23a1;
+}
+dialog h2 {
+  text-align: left;
+  padding-top: 0;
+}
+dialog button {
+  float: right;
+}
+@media (max-width: 1049px) {
+  header,
+  footer {
+    padding: 10px 14px;
+  }
+  .mast svg {
+    width: 32px;
+    height: 32px;
+  }
+  .spread {
+    min-width: calc(var(--columns) * 244px);
+  }
+  .tools,
+  .nav {
+    gap: 7px;
+  }
+  .nav {
+    margin-left: auto;
+  }
+  .state {
+    flex-basis: 100%;
+  }
+  .text {
+    font-size: 18px;
+  }
+}
+@media (max-width: 680px) {
+  .kicker,
+  .mast svg {
+    display: none;
+  }
+  .spread {
+    grid-template-rows: minmax(0, 1fr);
+    min-width: calc(var(--columns) * max(245px, 82vw));
+  }
+  h1 {
+    font-size: 26px;
+  }
+  .tools {
+    font-size: 12px;
+    gap: 4px 8px;
+  }
+  .tools button {
+    padding: 7px;
+  }
+  h2 {
+    font-size: 22px;
+    padding: 9px 0;
+  }
+  h2 small {
+    margin-top: 3px;
+  }
+  .text {
+    padding: 13px 14px;
+  }
+  #mode {
+    display: none;
+  }
+  #title,
+  #count {
+    font-size: 12px;
+  }
+  .state {
+    gap: 6px;
+  }
+  .state div {
+    flex: 1;
+  }
+  footer {
+    gap: 5px;
+  }
+  #release:disabled {
+    display: none;
+  }
+}
+@media (max-height: 520px) {
+  header,
+  footer {
+    padding-block: 4px;
+  }
+  .kicker,
+  .mast svg {
+    display: none;
+  }
+  .spread {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  h2 {
+    padding: 5px;
+    font-size: 19px;
+  }
+  h2 small {
+    display: inline;
+  }
+  footer {
+    min-height: 36px;
+  }
+}
+@media print {
+  @page {
+    size: A3 landscape;
+    margin: 10mm;
+  }
+  body,
+  main,
+  .text {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  header {
+    display: block;
+  }
+  .tools,
+  footer,
+  dialog {
+    display: none;
+  }
+  .spread {
+    height: auto;
+    min-width: 0;
+  }
+  .text {
+    font-size: 11.5pt;
+    padding: 10px;
+  }
+  article {
+    display: block;
+  }
+  .unit.match,
+  .unit.from {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+article:first-of-type {
+  background: #f5f5eb;
+}
+h2 small em {
+  display: block;
+  font-size: 11px;
+  font-style: normal;
+  color: var(--red);
+  letter-spacing: 0;
+}
+h2 {
+  min-height: 87px;
+}
+article:first-of-type h2 {
+  color: #874f30;
+}
+.section {
+  display: block;
+  color: var(--red);
+  font:
+    600 12px/1.3 system-ui,
+    sans-serif;
+  letter-spacing: 0.04em;
+  margin: 0.85rem 0 0.5rem;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.text p + p {
+  text-indent: 0;
+}
+h1 {
+  font-size: clamp(23px, 2vw, 34px);
+}
+@media (max-width: 680px) {
+  h2 {
+    min-height: 73px;
+  }
+  .nav {
+    font-size: 12px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .text {
+    padding-inline: 12px;
+  }
+}
+</style>
+<style>
+/* Two groups within a single reader. */
+.spread {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.band {
+  font-weight: 650;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  padding: 8px 0;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--green);
+  background: #e8efe8;
+  grid-column: span 4;
+}
+.band::before,
+.band::after {
+  content: '';
+  height: 1px;
+  width: clamp(16px, 3vw, 60px);
+  background: currentColor;
+  opacity: 0.35;
+}
+.band.second {
+  color: var(--red);
+  background: #f2e8dc;
+  grid-column: span 2;
+}
+@media (max-width: 680px), (max-height: 520px) {
+  .band {
+    display: none;
+  }
+  .spread {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  article h2 small::after {
+    content: '  ·  ' attr(data-group);
+  }
+}
+</style>
+</head>
+<body data-lang="grc" class="fine interlinear" style="--columns:6">
 <header>
  <div class="mast">
  <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
@@ -99,51 +639,37 @@ footer{gap:5px}#release:disabled{display:none}
  </div>
  <div class="tools">
  <div class="choices" role="group" aria-label="Reading view">
- <button id="grc" aria-pressed="true">Greek</button><button id="interlinear" aria-pressed="false">Interlinear</button><button id="en" aria-pressed="false">English</button>
+ <button id="grc" aria-pressed="false">Greek</button><button id="interlinear" aria-pressed="true">Interlinear</button><button id="en" aria-pressed="false">English</button>
  </div>
  <label><input type="checkbox" checked id="verses">Verses</label>
  <label><input type="checkbox" checked id="phrases">Phrase links</label>
- <select id="explore" aria-label="Jump to a phrase correspondence"><option value="">Explore a phrase…</option></select>
+ <select id="explore" aria-label="Explore comparisons"><option value="">Explore a phrase…</option></select>
  <label><input type="checkbox" checked id="follow">Follow matches</label>
  <button id="reset" class="outline">Back to top</button>
  </div>
 </header>
 <main id="reader" aria-label="The six accounts in their original order">
 <div class="spread">
-<div class="band">The five thousand</div>
-<div class="band second">The four thousand</div>
-<article data-code="Mt5" aria-label="Matthew 14:13–21, 5,000">
-    <h2>Matthew <small>14:13–21</small></h2>
-    <div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8235-8247" data-row="1"><span lang="grc"><ruby><sup>13</sup>Ἀκούσας<rt lang="en">having heard</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>ἀνεχώρησεν<rt lang="en">withdrew</rt></ruby> <ruby>ἐκεῖθεν<rt lang="en">from there</rt></ruby> <ruby>ἐν<rt lang="en">by</rt></ruby> <ruby>πλοίῳ<rt lang="en">boat</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>ἔρημον<rt lang="en">deserted</rt></ruby> <ruby>τόπον<rt lang="en">place</rt></ruby> <ruby>κατ’<rt lang="en">on</rt></ruby> <ruby>ἰδίαν·<rt lang="en">[his] own</rt></ruby></span><span lang="en"><sup>13</sup>On hearing this, Jesus withdrew from there by boat to a deserted place by himself.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8248-8257" data-row="2"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀκούσαντες<rt lang="en">having heard</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>ὄχλοι<rt lang="en">crowds</rt></ruby> <ruby>ἠκολούθησαν<rt lang="en">followed</rt></ruby> <ruby>αὐτῷ<rt lang="en">him</rt></ruby> <ruby>πεζῇ<rt lang="en">on foot</rt></ruby> <ruby>ἀπὸ<rt lang="en">from</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>πόλεων.<rt lang="en">towns</rt></ruby></span><span lang="en">The crowds heard and followed him on foot from the towns.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8258-8271" data-row="5"><span lang="grc"><ruby><sup>14</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐξελθὼν<rt lang="en">having gone out</rt></ruby> <ruby>εἶδεν<rt lang="en">he saw</rt></ruby> <ruby>πολὺν<rt lang="en">great</rt></ruby> <ruby>ὄχλον,<rt lang="en">a crowd</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="compassion"><ruby>ἐσπλαγχνίσθη<rt lang="en">felt compassion</rt></ruby> <ruby>ἐπ’<rt lang="en">toward</rt></ruby> <ruby>αὐτοῖς<rt lang="en">them</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="healing"><ruby>ἐθεράπευσεν<rt lang="en">healed</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἀρρώστους<rt lang="en">sick</rt></ruby> <ruby>αὐτῶν.<rt lang="en">of them</rt></ruby></span></span><span lang="en"><sup>14</sup>Coming out, he saw a large crowd, <span class="bit" data-links="compassion">felt compassion for them</span> and <span class="bit" data-links="healing">healed their sick.</span></span></span></p>
+<div class="band">The five thousand</div><div class="band second">The four thousand</div><article data-code="Mt5" aria-label="Matthew 14:13–21, 5,000"><h2>Matthew<small data-group="5,000">14:13–21</small></h2><div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8235-8247" data-row="1"><span lang="grc"><ruby><sup>13</sup>Ἀκούσας<rt lang="en">having heard</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>ἀνεχώρησεν<rt lang="en">withdrew</rt></ruby> <ruby>ἐκεῖθεν<rt lang="en">from there</rt></ruby> <ruby>ἐν<rt lang="en">by</rt></ruby> <ruby>πλοίῳ<rt lang="en">boat</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>ἔρημον<rt lang="en">deserted</rt></ruby> <ruby>τόπον<rt lang="en">place</rt></ruby> <ruby>κατ’<rt lang="en">on</rt></ruby> <ruby>ἰδίαν·<rt lang="en">[his] own</rt></ruby></span><span lang="en"><sup>13</sup>On hearing this, Jesus withdrew from there by boat to a deserted place by himself.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8248-8257" data-row="2"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀκούσαντες<rt lang="en">having heard</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>ὄχλοι<rt lang="en">crowds</rt></ruby> <ruby>ἠκολούθησαν<rt lang="en">followed</rt></ruby> <ruby>αὐτῷ<rt lang="en">him</rt></ruby> <ruby>πεζῇ<rt lang="en">on foot</rt></ruby> <ruby>ἀπὸ<rt lang="en">from</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>πόλεων.<rt lang="en">towns</rt></ruby></span><span lang="en">The crowds heard and followed him on foot from the towns.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8258-8271" data-row="5"><span lang="grc"><ruby><sup>14</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐξελθὼν<rt lang="en">having gone out</rt></ruby> <ruby>εἶδεν<rt lang="en">he saw</rt></ruby> <ruby>πολὺν<rt lang="en">great</rt></ruby> <ruby>ὄχλον,<rt lang="en">a crowd</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="compassion"><ruby>ἐσπλαγχνίσθη<rt lang="en">felt compassion</rt></ruby> <ruby>ἐπ’<rt lang="en">toward</rt></ruby> <ruby>αὐτοῖς<rt lang="en">them</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="healing"><ruby>ἐθεράπευσεν<rt lang="en">healed</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἀρρώστους<rt lang="en">sick</rt></ruby> <ruby>αὐτῶν.<rt lang="en">of them</rt></ruby></span></span><span lang="en"><sup>14</sup>Coming out, he saw a large crowd, <span class="bit" data-links="compassion">felt compassion for them</span> and <span class="bit" data-links="healing">healed their sick.</span></span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8272-8288" data-row="9"><span lang="grc"><span class="bit" data-links="late"><ruby><sup>15</sup>ὀψίας<rt lang="en">evening</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>γενομένης<rt lang="en">having come</rt></ruby></span> <span class="bit" data-links="approach"><ruby>προσῆλθον<rt lang="en">came up</rt></ruby> <ruby>αὐτῷ<rt lang="en">to him</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>μαθηταὶ<rt lang="en">disciples</rt></ruby> <ruby>λέγοντες·<rt lang="en">saying</rt></ruby></span> <span class="bit" data-links="deserted"><ruby>Ἔρημός<rt lang="en">desolate</rt></ruby> <ruby>ἐστιν<rt lang="en">is</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>τόπος<rt lang="en">place</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἡ<rt lang="en">the</rt></ruby> <ruby>ὥρα<rt lang="en">time</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>παρῆλθεν·<rt lang="en">is gone by</rt></ruby></span><span lang="en"><span class="bit" data-links="late"><sup>15</sup>When evening came,</span> <span class="bit" data-links="approach">the disciples approached him and said,</span> <span class="bit" data-links="deserted">“The place is deserted</span> and the hour is already late.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8289-8299" data-row="10"><span lang="grc"><span class="bit" data-links="dismiss"><ruby>ἀπόλυσον<rt lang="en">dismiss</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ὄχλους,<rt lang="en">crowds</rt></ruby></span> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>ἀπελθόντες<rt lang="en">having gone</rt></ruby> <ruby>εἰς<rt lang="en">into</rt></ruby> <ruby>τὰς<rt lang="en">the</rt></ruby> <ruby>κώμας<rt lang="en">villages</rt></ruby> <ruby>ἀγοράσωσιν<rt lang="en">they might buy</rt></ruby> <ruby>ἑαυτοῖς<rt lang="en">for themselves</rt></ruby> <ruby>βρώματα.<rt lang="en">food</rt></ruby></span><span lang="en"><span class="bit" data-links="dismiss">Send the crowds away</span> so they can go into the villages and buy food for themselves.”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8300-8312" data-row="11"><span lang="grc"><ruby><sup>16</sup>ὁ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>εἶπεν<rt lang="en">said</rt></ruby> <ruby>αὐτοῖς·<rt lang="en">to them</rt></ruby> <ruby>Οὐ<rt lang="en">not</rt></ruby> <ruby>χρείαν<rt lang="en">need</rt></ruby> <ruby>ἔχουσιν<rt lang="en">they have</rt></ruby> <ruby>ἀπελθεῖν·<rt lang="en">to go away</rt></ruby> <span class="bit" data-links="give"><ruby>δότε<rt lang="en">give</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>ὑμεῖς<rt lang="en">you</rt></ruby> <ruby>φαγεῖν.<rt lang="en">to eat</rt></ruby></span></span><span lang="en"><sup>16</sup>Jesus said to them, “They have no need to leave. <span class="bit" data-links="give">You give them something to eat.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8313-8326" data-row="16"><span lang="grc"><ruby><sup>17</sup>οἱ<rt lang="en">they</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>λέγουσιν<rt lang="en">say</rt></ruby> <ruby>αὐτῷ·<rt lang="en">to him</rt></ruby> <ruby>Οὐκ<rt lang="en">not</rt></ruby> <ruby>ἔχομεν<rt lang="en">we have</rt></ruby> <ruby>ὧδε<rt lang="en">here</rt></ruby> <ruby>εἰ<rt lang="en">if</rt></ruby> <ruby>μὴ<rt lang="en">not</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ἰχθύας.<rt lang="en">fish</rt></ruby></span><span lang="en"><sup>17</sup>They tell him, “All we have here are five loaves and two fish.”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8327-8333" data-row="17"><span lang="grc"><ruby><sup>18</sup>ὁ<rt lang="en">he</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>εἶπεν·<rt lang="en">said</rt></ruby> <ruby>Φέρετέ<rt lang="en">bring</rt></ruby> <ruby>μοι<rt lang="en">to me</rt></ruby> <ruby>ὧδε<rt lang="en">here</rt></ruby> <ruby>αὐτούς.<rt lang="en">them</rt></ruby></span><span lang="en"><sup>18</sup>He said, “Bring them here to me.”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8334-8341" data-row="18"><span lang="grc"><span class="bit" data-links="seating"><ruby><sup>19</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>κελεύσας<rt lang="en">having commanded</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ὄχλους<rt lang="en">crowds</rt></ruby> <ruby>ἀνακλιθῆναι<rt lang="en">to recline</rt></ruby></span> <span class="bit" data-links="grass"><ruby>ἐπὶ<rt lang="en">on</rt></ruby> <ruby>τοῦ<rt lang="en">the</rt></ruby> <ruby>χόρτου,<rt lang="en">grass</rt></ruby></span></span><span lang="en"><span class="bit" data-links="seating"><sup>19</sup>After telling the crowds to recline</span> <span class="bit" data-links="grass">on the grass,</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8342-8366" data-row="21"><span lang="grc"><ruby>λαβὼν<rt lang="en">having taken</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ἰχθύας,<rt lang="en">fish</rt></ruby> <span class="bit" data-links="heaven"><ruby>ἀναβλέψας<rt lang="en">having looked up</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>οὐρανὸν<rt lang="en">heaven</rt></ruby></span> <span class="bit" data-links="blessing"><ruby>εὐλόγησεν<rt lang="en">he blessed</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="breaking"><ruby>κλάσας<rt lang="en">having broken</rt></ruby></span> <ruby>ἔδωκεν<rt lang="en">he gave</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>μαθηταῖς<rt lang="en">disciples</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>μαθηταὶ<rt lang="en">disciples</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>ὄχλοις.<rt lang="en">crowds</rt></ruby></span><span lang="en">he took the five loaves and the two fish, <span class="bit" data-links="heaven">looked up to heaven,</span> <span class="bit" data-links="blessing">pronounced a blessing,</span> <span class="bit" data-links="breaking">broke the loaves</span> and gave them to the disciples, and the disciples to the crowds.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8367-8371" data-row="23"><span lang="grc"><ruby><sup>20</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἔφαγον<rt lang="en">ate</rt></ruby> <ruby>πάντες<rt lang="en">all</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐχορτάσθησαν,<rt lang="en">were satisfied</rt></ruby></span><span lang="en"><sup>20</sup>They all ate and were satisfied,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8372-8380" data-row="25"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἦραν<rt lang="en">they took up</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>περισσεῦον<rt lang="en">remaining</rt></ruby> <ruby>τῶν<rt lang="en">of the</rt></ruby> <ruby>κλασμάτων<rt lang="en">fragments</rt></ruby> <ruby>δώδεκα<rt lang="en">twelve</rt></ruby> <ruby>κοφίνους<rt lang="en">hand-baskets</rt></ruby> <ruby>πλήρεις.<rt lang="en">full</rt></ruby></span><span lang="en">and they picked up what remained of the fragments, twelve full baskets.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt5.8381-8391" data-row="26"><span lang="grc"><ruby><sup>21</sup>οἱ<rt lang="en">those</rt></ruby> <ruby>δὲ<rt lang="en">then</rt></ruby> <ruby>ἐσθίοντες<rt lang="en">eating</rt></ruby> <ruby>ἦσαν<rt lang="en">were</rt></ruby> <ruby>ἄνδρες<rt lang="en">men</rt></ruby> <ruby>ὡσεὶ<rt lang="en">about</rt></ruby> <ruby>πεντακισχίλιοι<rt lang="en">five thousand</rt></ruby> <span class="bit" data-links="exclusion"><ruby>χωρὶς<rt lang="en">besides</rt></ruby> <ruby>γυναικῶν<rt lang="en">women</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>παιδίων.<rt lang="en">children</rt></ruby></span></span><span lang="en"><sup>21</sup>Those eating numbered about five thousand men, <span class="bit" data-links="exclusion">besides women and children.</span></span></span></p></div></article>
-<article data-code="Mk5" aria-label="Mark 6:33–44, 5,000">
-    <h2>Mark <small>6:33–44</small></h2>
-    <div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3747-3764" data-row="2"><span lang="grc"><ruby><sup>33</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>εἶδον<rt lang="en">they saw</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>ὑπάγοντας<rt lang="en">going</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐπέγνωσαν<rt lang="en">recognized</rt></ruby> <ruby>πολλοί,<rt lang="en">many</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>πεζῇ<rt lang="en">on foot</rt></ruby> <ruby>ἀπὸ<rt lang="en">from</rt></ruby> <ruby>πασῶν<rt lang="en">all</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>πόλεων<rt lang="en">cities</rt></ruby> <ruby>συνέδραμον<rt lang="en">ran together</rt></ruby> <ruby>ἐκεῖ<rt lang="en">there</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>προῆλθον<rt lang="en">went before</rt></ruby> <ruby>αὐτούς.<rt lang="en">them</rt></ruby></span><span lang="en"><sup>33</sup>Many saw them going and recognised them. They ran together on foot from all the towns and got there ahead of them.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3765-3785" data-row="5"><span lang="grc"><ruby><sup>34</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐξελθὼν<rt lang="en">having gone out</rt></ruby> <ruby>εἶδεν<rt lang="en">he saw</rt></ruby> <ruby>πολὺν<rt lang="en">a great</rt></ruby> <ruby>ὄχλον,<rt lang="en">crowd</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="compassion"><ruby>ἐσπλαγχνίσθη<rt lang="en">felt compassion</rt></ruby> <ruby>ἐπ’<rt lang="en">toward</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby></span> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἦσαν<rt lang="en">they were</rt></ruby> <ruby>ὡς<rt lang="en">like</rt></ruby> <ruby>πρόβατα<rt lang="en">sheep</rt></ruby> <ruby>μὴ<rt lang="en">not</rt></ruby> <ruby>ἔχοντα<rt lang="en">having</rt></ruby> <ruby>ποιμένα,<rt lang="en">a shepherd</rt></ruby> <span class="bit" data-links="teaching"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἤρξατο<rt lang="en">he began</rt></ruby> <ruby>διδάσκειν<rt lang="en">to teach</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>πολλά.<rt lang="en">many things</rt></ruby></span></span><span lang="en"><sup>34</sup>Coming out, he saw a large crowd and <span class="bit" data-links="compassion">felt compassion for them</span> because they were like sheep without a shepherd. <span class="bit" data-links="teaching">He began to teach them many things.</span></span></span></p>
+<article data-code="Mk5" aria-label="Mark 6:33–44, 5,000"><h2>Mark<small data-group="5,000">6:33–44</small></h2><div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3747-3764" data-row="2"><span lang="grc"><ruby><sup>33</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>εἶδον<rt lang="en">they saw</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>ὑπάγοντας<rt lang="en">going</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐπέγνωσαν<rt lang="en">recognized</rt></ruby> <ruby>πολλοί,<rt lang="en">many</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>πεζῇ<rt lang="en">on foot</rt></ruby> <ruby>ἀπὸ<rt lang="en">from</rt></ruby> <ruby>πασῶν<rt lang="en">all</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>πόλεων<rt lang="en">cities</rt></ruby> <ruby>συνέδραμον<rt lang="en">ran together</rt></ruby> <ruby>ἐκεῖ<rt lang="en">there</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>προῆλθον<rt lang="en">went before</rt></ruby> <ruby>αὐτούς.<rt lang="en">them</rt></ruby></span><span lang="en"><sup>33</sup>Many saw them going and recognised them. They ran together on foot from all the towns and got there ahead of them.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3765-3785" data-row="5"><span lang="grc"><ruby><sup>34</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐξελθὼν<rt lang="en">having gone out</rt></ruby> <ruby>εἶδεν<rt lang="en">he saw</rt></ruby> <ruby>πολὺν<rt lang="en">a great</rt></ruby> <ruby>ὄχλον,<rt lang="en">crowd</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="compassion"><ruby>ἐσπλαγχνίσθη<rt lang="en">felt compassion</rt></ruby> <ruby>ἐπ’<rt lang="en">toward</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby></span> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἦσαν<rt lang="en">they were</rt></ruby> <ruby>ὡς<rt lang="en">like</rt></ruby> <ruby>πρόβατα<rt lang="en">sheep</rt></ruby> <ruby>μὴ<rt lang="en">not</rt></ruby> <ruby>ἔχοντα<rt lang="en">having</rt></ruby> <ruby>ποιμένα,<rt lang="en">a shepherd</rt></ruby> <span class="bit" data-links="teaching"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἤρξατο<rt lang="en">he began</rt></ruby> <ruby>διδάσκειν<rt lang="en">to teach</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>πολλά.<rt lang="en">many things</rt></ruby></span></span><span lang="en"><sup>34</sup>Coming out, he saw a large crowd and <span class="bit" data-links="compassion">felt compassion for them</span> because they were like sheep without a shepherd. <span class="bit" data-links="teaching">He began to teach them many things.</span></span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3786-3805" data-row="9"><span lang="grc"><span class="bit" data-links="late"><ruby><sup>35</sup>Καὶ<rt lang="en">and</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>ὥρας<rt lang="en">the hour</rt></ruby> <ruby>πολλῆς<rt lang="en">late</rt></ruby> <ruby>γενομένης<rt lang="en">being</rt></ruby></span> <span class="bit" data-links="approach"><ruby>προσελθόντες<rt lang="en">having come up</rt></ruby> <ruby>αὐτῷ<rt lang="en">to him</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>μαθηταὶ<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ<rt lang="en">of him</rt></ruby> <ruby>ἔλεγον<rt lang="en">were saying</rt></ruby> <ruby>ὅτι<rt lang="en">that</rt></ruby></span> <span class="bit" data-links="deserted"><ruby>Ἔρημός<rt lang="en">desolate</rt></ruby> <ruby>ἐστιν<rt lang="en">is</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>τόπος,<rt lang="en">place</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>ὥρα<rt lang="en">an hour</rt></ruby> <ruby>πολλή·<rt lang="en">late</rt></ruby></span><span lang="en"><span class="bit" data-links="late"><sup>35</sup>When it was already very late,</span> <span class="bit" data-links="approach">his disciples approached him and said,</span> <span class="bit" data-links="deserted">“The place is deserted</span> and it is already very late.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3806-3819" data-row="10"><span lang="grc"><span class="bit" data-links="dismiss"><ruby><sup>36</sup>ἀπόλυσον<rt lang="en">dismiss</rt></ruby> <ruby>αὐτούς,<rt lang="en">them</rt></ruby></span> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>ἀπελθόντες<rt lang="en">having gone</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>κύκλῳ<rt lang="en">surrounding</rt></ruby> <ruby>ἀγροὺς<rt lang="en">fields</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>κώμας<rt lang="en">villages</rt></ruby> <ruby>ἀγοράσωσιν<rt lang="en">they might buy</rt></ruby> <ruby>ἑαυτοῖς<rt lang="en">for themselves</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν.<rt lang="en">they might eat</rt></ruby></span><span lang="en"><span class="bit" data-links="dismiss"><sup>36</sup>Send them away</span> so they can go into the surrounding countryside and villages and buy something to eat.”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3820-3828" data-row="11"><span lang="grc"><ruby><sup>37</sup>ὁ<rt lang="en">he</rt></ruby> <ruby>δὲ<rt lang="en">but</rt></ruby> <ruby>ἀποκριθεὶς<rt lang="en">having answered</rt></ruby> <ruby>εἶπεν<rt lang="en">said</rt></ruby> <ruby>αὐτοῖς·<rt lang="en">to them</rt></ruby> <span class="bit" data-links="give"><ruby>Δότε<rt lang="en">give</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>ὑμεῖς<rt lang="en">you</rt></ruby> <ruby>φαγεῖν.<rt lang="en">to eat</rt></ruby></span></span><span lang="en"><sup>37</sup>He answered them, <span class="bit" data-links="give">“You give them something to eat.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3829-3840" data-row="14"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>λέγουσιν<rt lang="en">they say</rt></ruby> <ruby>αὐτῷ·<rt lang="en">to him</rt></ruby> <span class="bit" data-links="buy"><ruby>Ἀπελθόντες<rt lang="en">having gone</rt></ruby> <ruby>ἀγοράσωμεν<rt lang="en">shall we buy</rt></ruby> </span><span class="bit" data-links="buy denarii"><ruby>δηναρίων<rt lang="en">of denarii</rt></ruby> <ruby>διακοσίων<rt lang="en">two hundred</rt></ruby></span><span class="bit" data-links="buy"> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>δώσομεν<rt lang="en">give</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>φαγεῖν;<rt lang="en">to eat</rt></ruby></span><span lang="en">They say to him, <span class="bit" data-links="buy">“Should we go and buy </span><span class="bit" data-links="buy denarii">two hundred denarii</span><span class="bit" data-links="buy"> worth of bread</span> and give it to them to eat?”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3841-3849" data-row="15"><span lang="grc"><ruby><sup>38</sup>ὁ<rt lang="en">he</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>λέγει<rt lang="en">says</rt></ruby> <ruby>αὐτοῖς·<rt lang="en">to them</rt></ruby> <span class="bit" data-links="loaves"><ruby>Πόσους<rt lang="en">how many</rt></ruby> <ruby>ἔχετε<rt lang="en">have you</rt></ruby> <ruby>ἄρτους;<rt lang="en">loaves</rt></ruby></span> <span class="bit" data-links="check"><ruby>ὑπάγετε<rt lang="en">go</rt></ruby> <ruby>ἴδετε.<rt lang="en">see</rt></ruby></span></span><span lang="en"><sup>38</sup>He says to them, <span class="bit" data-links="loaves">“How many loaves do you have?</span> <span class="bit" data-links="check">Go and see.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3850-3856" data-row="16"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>γνόντες<rt lang="en">having known</rt></ruby> <ruby>λέγουσιν·<rt lang="en">they say</rt></ruby> <ruby>Πέντε,<rt lang="en">five</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ἰχθύας.<rt lang="en">fish</rt></ruby></span><span lang="en">After finding out, they say, “Five, and two fish.”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3857-3867" data-row="18"><span lang="grc"><span class="bit" data-links="seating"><ruby><sup>39</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐπέταξεν<rt lang="en">he commanded</rt></ruby> <ruby>αὐτοῖς<rt lang="en">them</rt></ruby> <ruby>ἀνακλῖναι<rt lang="en">to have recline</rt></ruby> <ruby>πάντας<rt lang="en">all</rt></ruby></span> <span class="bit" data-links="group-order"><ruby>συμπόσια<rt lang="en">dining groups</rt></ruby> <ruby>συμπόσια<rt lang="en">[by] dining groups</rt></ruby></span> <span class="bit" data-links="grass"><ruby>ἐπὶ<rt lang="en">on</rt></ruby> <ruby>τῷ<rt lang="en">the</rt></ruby> <ruby>χλωρῷ<rt lang="en">green</rt></ruby> <ruby>χόρτῳ.<rt lang="en">grass</rt></ruby></span></span><span lang="en"><span class="bit" data-links="seating"><sup>39</sup>He ordered them to have everyone recline</span> <span class="bit" data-links="group-order">in groups</span> <span class="bit" data-links="grass">on the green grass.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3868-3876" data-row="20"><span lang="grc"><span class="bit" data-links="recline"><ruby><sup>40</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀνέπεσαν<rt lang="en">they reclined</rt></ruby></span> <span class="bit" data-links="clusters"><ruby>πρασιαὶ<rt lang="en">clusters</rt></ruby> <ruby>πρασιαὶ<rt lang="en">[by] clusters</rt></ruby></span> <span class="bit" data-links="hundred"><ruby>κατὰ<rt lang="en">by</rt></ruby> <ruby>ἑκατὸν<rt lang="en">a hundred</rt></ruby></span> <span class="bit" data-links="fifty"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>κατὰ<rt lang="en">by</rt></ruby> <ruby>πεντήκοντα.<rt lang="en">fifty</rt></ruby></span></span><span lang="en"><span class="bit" data-links="recline"><sup>40</sup>They reclined</span> <span class="bit" data-links="clusters">in clusters</span> <span class="bit" data-links="hundred">of a hundred</span> <span class="bit" data-links="fifty">and of fifty.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3877-3902" data-row="21"><span lang="grc"><ruby><sup>41</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>λαβὼν<rt lang="en">having taken</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ἰχθύας<rt lang="en">fish</rt></ruby> <span class="bit" data-links="heaven"><ruby>ἀναβλέψας<rt lang="en">having looked up</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>οὐρανὸν<rt lang="en">heaven</rt></ruby></span> <span class="bit" data-links="blessing"><ruby>εὐλόγησεν<rt lang="en">he blessed</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="breaking"><ruby>κατέκλασεν<rt lang="en">broke</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐδίδου<rt lang="en">he kept giving</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>μαθηταῖς<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ<rt lang="en">of him</rt></ruby> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>παρατιθῶσιν<rt lang="en">they might set before</rt></ruby> <ruby>αὐτοῖς,<rt lang="en">them</rt></ruby></span><span lang="en"><sup>41</sup>Taking the five loaves and the two fish, he <span class="bit" data-links="heaven">looked up to heaven,</span> <span class="bit" data-links="blessing">pronounced a blessing,</span> <span class="bit" data-links="breaking">broke the loaves</span> and kept giving them to his disciples to set before the people,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3903-3908" data-row="22"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ἰχθύας<rt lang="en">fish</rt></ruby> <ruby>ἐμέρισεν<rt lang="en">he divided</rt></ruby> <ruby>πᾶσιν.<rt lang="en">among all</rt></ruby></span><span lang="en">and divided the two fish among them all.</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3909-3913" data-row="23"><span lang="grc"><ruby><sup>42</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἔφαγον<rt lang="en">ate</rt></ruby> <ruby>πάντες<rt lang="en">all</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐχορτάσθησαν·<rt lang="en">were satisfied</rt></ruby></span><span lang="en"><sup>42</sup>They all ate and were satisfied.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3914-3923" data-row="25"><span lang="grc"><ruby><sup>43</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἦραν<rt lang="en">they took up</rt></ruby> <ruby>κλάσματα<rt lang="en">fragments</rt></ruby> <ruby>δώδεκα<rt lang="en">twelve</rt></ruby> <ruby>κοφίνων<rt lang="en">of hand-baskets</rt></ruby> <ruby>πληρώματα<rt lang="en">full measures</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀπὸ<rt lang="en">of</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>ἰχθύων.<rt lang="en">fish</rt></ruby></span><span lang="en"><sup>43</sup>They picked up twelve baskets full of fragments and some of the fish.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk5.3924-3931" data-row="26"><span lang="grc"><ruby><sup>44</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἦσαν<rt lang="en">were</rt></ruby> <ruby>οἱ<rt lang="en">those</rt></ruby> <ruby>φαγόντες<rt lang="en">having eaten</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>πεντακισχίλιοι<rt lang="en">five thousand</rt></ruby> <ruby>ἄνδρες.<rt lang="en">men</rt></ruby></span><span lang="en"><sup>44</sup>The men who ate the loaves numbered five thousand.</span></span></p></div></article>
-<article data-code="Lk5" aria-label="Luke 9:10b–17, 5,000">
-    <h2>Luke <small>9:10b–17</small></h2>
-    <div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7193-7202" data-row="1"><span lang="grc"><ruby><sup>10b</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>παραλαβὼν<rt lang="en">having taken</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>ὑπεχώρησεν<rt lang="en">he withdrew</rt></ruby> <ruby>κατ’<rt lang="en">on</rt></ruby> <ruby>ἰδίαν<rt lang="en">[his] own</rt></ruby> <ruby>εἰς<rt lang="en">into</rt></ruby> <ruby>πόλιν<rt lang="en">a town</rt></ruby> <ruby>καλουμένην<rt lang="en">called</rt></ruby> <ruby>Βηθσαϊδά.<rt lang="en">Bethsaida</rt></ruby></span><span lang="en"><sup>10b</sup>Taking them along, he withdrew privately to a town called Bethsaida.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7203-7208" data-row="2"><span lang="grc"><ruby><sup>11</sup>οἱ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ὄχλοι<rt lang="en">crowds</rt></ruby> <ruby>γνόντες<rt lang="en">having learned</rt></ruby> <ruby>ἠκολούθησαν<rt lang="en">followed</rt></ruby> <ruby>αὐτῷ.<rt lang="en">him</rt></ruby></span><span lang="en"><sup>11</sup>The crowds learned of it and followed him.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7209-7224" data-row="5"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀποδεξάμενος<rt lang="en">having received</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <span class="bit" data-links="teaching"><ruby>ἐλάλει<rt lang="en">he was speaking</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>περὶ<rt lang="en">concerning</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>βασιλείας<rt lang="en">kingdom</rt></ruby> <ruby>τοῦ<rt lang="en">of the</rt></ruby> <ruby>θεοῦ,<rt lang="en">God</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="healing"><ruby>τοὺς<rt lang="en">those</rt></ruby> <ruby>χρείαν<rt lang="en">need</rt></ruby> <ruby>ἔχοντας<rt lang="en">having</rt></ruby> <ruby>θεραπείας<rt lang="en">of healing</rt></ruby> <ruby>ἰᾶτο.<rt lang="en">he was healing</rt></ruby></span></span><span lang="en">He welcomed them, <span class="bit" data-links="teaching">spoke to them about the kingdom of God</span> and <span class="bit" data-links="healing">healed those in need of treatment.</span></span></span></p>
+<article data-code="Lk5" aria-label="Luke 9:10b–17, 5,000"><h2>Luke<small data-group="5,000">9:10b–17</small></h2><div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7193-7202" data-row="1"><span lang="grc"><ruby><sup>10b</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>παραλαβὼν<rt lang="en">having taken</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>ὑπεχώρησεν<rt lang="en">he withdrew</rt></ruby> <ruby>κατ’<rt lang="en">on</rt></ruby> <ruby>ἰδίαν<rt lang="en">[his] own</rt></ruby> <ruby>εἰς<rt lang="en">into</rt></ruby> <ruby>πόλιν<rt lang="en">a town</rt></ruby> <ruby>καλουμένην<rt lang="en">called</rt></ruby> <ruby>Βηθσαϊδά.<rt lang="en">Bethsaida</rt></ruby></span><span lang="en"><sup>10b</sup>Taking them along, he withdrew privately to a town called Bethsaida.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7203-7208" data-row="2"><span lang="grc"><ruby><sup>11</sup>οἱ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ὄχλοι<rt lang="en">crowds</rt></ruby> <ruby>γνόντες<rt lang="en">having learned</rt></ruby> <ruby>ἠκολούθησαν<rt lang="en">followed</rt></ruby> <ruby>αὐτῷ.<rt lang="en">him</rt></ruby></span><span lang="en"><sup>11</sup>The crowds learned of it and followed him.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7209-7224" data-row="5"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀποδεξάμενος<rt lang="en">having received</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <span class="bit" data-links="teaching"><ruby>ἐλάλει<rt lang="en">he was speaking</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>περὶ<rt lang="en">concerning</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>βασιλείας<rt lang="en">kingdom</rt></ruby> <ruby>τοῦ<rt lang="en">of the</rt></ruby> <ruby>θεοῦ,<rt lang="en">God</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="healing"><ruby>τοὺς<rt lang="en">those</rt></ruby> <ruby>χρείαν<rt lang="en">need</rt></ruby> <ruby>ἔχοντας<rt lang="en">having</rt></ruby> <ruby>θεραπείας<rt lang="en">of healing</rt></ruby> <ruby>ἰᾶτο.<rt lang="en">he was healing</rt></ruby></span></span><span lang="en">He welcomed them, <span class="bit" data-links="teaching">spoke to them about the kingdom of God</span> and <span class="bit" data-links="healing">healed those in need of treatment.</span></span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7225-7229" data-row="9"><span lang="grc"><span class="bit" data-links="late"><ruby><sup>12</sup>Ἡ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>ἡμέρα<rt lang="en">day</rt></ruby> <ruby>ἤρξατο<rt lang="en">began</rt></ruby> <ruby>κλίνειν·<rt lang="en">to decline</rt></ruby></span></span><span lang="en"><span class="bit" data-links="late"><sup>12</sup>The day began to draw to a close.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7230-7256" data-row="10"><span lang="grc"><span class="bit" data-links="approach"><ruby>προσελθόντες<rt lang="en">having come up</rt></ruby> <ruby>δὲ<rt lang="en">then</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>δώδεκα<rt lang="en">Twelve</rt></ruby> <ruby>εἶπαν<rt lang="en">said</rt></ruby> <ruby>αὐτῷ·<rt lang="en">to him</rt></ruby></span> <span class="bit" data-links="dismiss"><ruby>Ἀπόλυσον<rt lang="en">dismiss</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>ὄχλον,<rt lang="en">crowd</rt></ruby></span> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>πορευθέντες<rt lang="en">having gone</rt></ruby> <ruby>εἰς<rt lang="en">into</rt></ruby> <ruby>τὰς<rt lang="en">the</rt></ruby> <ruby>κύκλῳ<rt lang="en">surrounding</rt></ruby> <ruby>κώμας<rt lang="en">villages</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀγροὺς<rt lang="en">fields</rt></ruby> <ruby>καταλύσωσιν<rt lang="en">they might lodge</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>εὕρωσιν<rt lang="en">might find</rt></ruby> <ruby>ἐπισιτισμόν,<rt lang="en">provisions</rt></ruby> <span class="bit" data-links="deserted"><ruby>ὅτι<rt lang="en">for</rt></ruby> <ruby>ὧδε<rt lang="en">here</rt></ruby> <ruby>ἐν<rt lang="en">in</rt></ruby> <ruby>ἐρήμῳ<rt lang="en">a desolate</rt></ruby> <ruby>τόπῳ<rt lang="en">place</rt></ruby> <ruby>ἐσμέν.<rt lang="en">we are</rt></ruby></span></span><span lang="en"><span class="bit" data-links="approach">The Twelve approached and said to him,</span> <span class="bit" data-links="dismiss">“Send the crowd away</span> to the surrounding villages and countryside to find lodging and provisions, <span class="bit" data-links="deserted">because we are in a deserted place here.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7257-7264" data-row="11"><span lang="grc"><ruby><sup>13</sup>εἶπεν<rt lang="en">he said</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>πρὸς<rt lang="en">to</rt></ruby> <ruby>αὐτούς·<rt lang="en">them</rt></ruby> <span class="bit" data-links="give"><ruby>Δότε<rt lang="en">give</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>ὑμεῖς<rt lang="en">you</rt></ruby> <ruby>φαγεῖν.<rt lang="en">to eat</rt></ruby></span></span><span lang="en"><sup>13</sup>He said to them, <span class="bit" data-links="give">“You give them something to eat.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7265-7288" data-row="16"><span lang="grc"><ruby>οἱ<rt lang="en">they</rt></ruby> <ruby>δὲ<rt lang="en">but</rt></ruby> <ruby>εἶπαν·<rt lang="en">said</rt></ruby> <ruby>Οὐκ<rt lang="en">not</rt></ruby> <ruby>εἰσὶν<rt lang="en">there are</rt></ruby> <ruby>ἡμῖν<rt lang="en">to us</rt></ruby> <ruby>πλεῖον<rt lang="en">more</rt></ruby> <ruby>ἢ<rt lang="en">than</rt></ruby> <ruby>ἄρτοι<rt lang="en">loaves</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἰχθύες<rt lang="en">fish</rt></ruby> <ruby>δύο,<rt lang="en">two</rt></ruby> <span class="bit" data-links="buy"><ruby>εἰ<rt lang="en">if</rt></ruby> <ruby>μήτι<rt lang="en">not</rt></ruby> <ruby>πορευθέντες<rt lang="en">having gone</rt></ruby> <ruby>ἡμεῖς<rt lang="en">we</rt></ruby> <ruby>ἀγοράσωμεν<rt lang="en">should buy</rt></ruby> <ruby>εἰς<rt lang="en">for</rt></ruby> <ruby>πάντα<rt lang="en">all</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>λαὸν<rt lang="en">people</rt></ruby> <ruby>τοῦτον<rt lang="en">this</rt></ruby> <ruby>βρώματα.<rt lang="en">food</rt></ruby></span></span><span lang="en">They said, “We have no more than five loaves and two fish, <span class="bit" data-links="buy">unless we go and buy food for all these people.”</span></span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7289-7293" data-row="26"><span lang="grc"><ruby><sup>14</sup>ἦσαν<rt lang="en">they were</rt></ruby> <ruby>γὰρ<rt lang="en">for</rt></ruby> <ruby>ὡσεὶ<rt lang="en">about</rt></ruby> <ruby>ἄνδρες<rt lang="en">men</rt></ruby> <ruby>πεντακισχίλιοι.<rt lang="en">five thousand</rt></ruby></span><span lang="en"><sup>14</sup>For there were about five thousand men.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7294-7305" data-row="18"><span lang="grc"><ruby>εἶπεν<rt lang="en">he said</rt></ruby> <ruby>δὲ<rt lang="en">then</rt></ruby> <ruby>πρὸς<rt lang="en">to</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>μαθητὰς<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ·<rt lang="en">of him</rt></ruby> <span class="bit" data-links="seating"><ruby>Κατακλίνατε<rt lang="en">make recline</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby></span> <span class="bit" data-links="clusters group-order"><ruby>κλισίας<rt lang="en">groups</rt></ruby></span> <span class="bit" data-links="fifty"><ruby>ὡσεὶ<rt lang="en">about</rt></ruby> <ruby>ἀνὰ<rt lang="en">by</rt></ruby> <ruby>πεντήκοντα.<rt lang="en">fifty</rt></ruby></span></span><span lang="en">He said to his disciples, <span class="bit" data-links="seating">“Have them recline</span> <span class="bit" data-links="clusters group-order">in groups</span> <span class="bit" data-links="fifty">of about fifty.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7306-7311" data-row="20"><span lang="grc"><span class="bit" data-links="recline"><ruby><sup>15</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐποίησαν<rt lang="en">they did</rt></ruby> <ruby>οὕτως<rt lang="en">so</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>κατέκλιναν<rt lang="en">made recline</rt></ruby> <ruby>ἅπαντας.<rt lang="en">all</rt></ruby></span></span><span lang="en"><span class="bit" data-links="recline"><sup>15</sup>They did so and had everyone recline.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7312-7335" data-row="21"><span lang="grc"><ruby><sup>16</sup>λαβὼν<rt lang="en">having taken</rt></ruby> <ruby>δὲ<rt lang="en">then</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ἰχθύας<rt lang="en">fish</rt></ruby> <span class="bit" data-links="heaven"><ruby>ἀναβλέψας<rt lang="en">having looked up</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>οὐρανὸν<rt lang="en">heaven</rt></ruby></span> <span class="bit" data-links="blessing"><ruby>εὐλόγησεν<rt lang="en">he blessed</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="breaking"><ruby>κατέκλασεν<rt lang="en">broke</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐδίδου<rt lang="en">he kept giving</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>μαθηταῖς<rt lang="en">disciples</rt></ruby> <ruby>παραθεῖναι<rt lang="en">to set before</rt></ruby> <ruby>τῷ<rt lang="en">the</rt></ruby> <ruby>ὄχλῳ.<rt lang="en">crowd</rt></ruby></span><span lang="en"><sup>16</sup>Taking the five loaves and the two fish, he <span class="bit" data-links="heaven">looked up to heaven,</span> <span class="bit" data-links="blessing">blessed them,</span> <span class="bit" data-links="breaking">broke them</span> and kept giving them to the disciples to set before the crowd.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7336-7340" data-row="23"><span lang="grc"><ruby><sup>17</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἔφαγον<rt lang="en">they ate</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐχορτάσθησαν<rt lang="en">were satisfied</rt></ruby> <ruby>πάντες,<rt lang="en">all</rt></ruby></span><span lang="en"><sup>17</sup>They ate and were all satisfied,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Lk5.7341-7348" data-row="25"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἤρθη<rt lang="en">was taken up</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>περισσεῦσαν<rt lang="en">left over</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>κλασμάτων<rt lang="en">of fragments</rt></ruby> <ruby>κόφινοι<rt lang="en">hand-baskets</rt></ruby> <ruby>δώδεκα.<rt lang="en">twelve</rt></ruby></span><span lang="en">and what remained of the fragments was picked up, twelve baskets.</span></span></p></div></article>
-<article data-code="Jn5" aria-label="John 6:1–15, 5,000">
-    <h2>John <small>6:1–15</small></h2>
-    <div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3640-3651" data-row="1"><span lang="grc"><ruby><sup>1</sup>Μετὰ<rt lang="en">after</rt></ruby> <ruby>ταῦτα<rt lang="en">these things</rt></ruby> <ruby>ἀπῆλθεν<rt lang="en">went away</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>πέραν<rt lang="en">over</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>θαλάσσης<rt lang="en">sea</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>Γαλιλαίας<rt lang="en">of Galilee</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>Τιβεριάδος.<rt lang="en">of Tiberias</rt></ruby></span><span lang="en"><sup>1</sup>After this Jesus went to the other side of the Sea of Galilee, the Sea of Tiberias.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3652-3665" data-row="2"><span lang="grc"><ruby><sup>2</sup>ἠκολούθει<rt lang="en">was following</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>αὐτῷ<rt lang="en">him</rt></ruby> <ruby>ὄχλος<rt lang="en">a crowd</rt></ruby> <ruby>πολύς,<rt lang="en">great</rt></ruby> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἐθεώρουν<rt lang="en">they were seeing</rt></ruby> <ruby>τὰ<rt lang="en">the</rt></ruby> <ruby>σημεῖα<rt lang="en">signs</rt></ruby> <ruby>ἃ<rt lang="en">which</rt></ruby> <ruby>ἐποίει<rt lang="en">he was doing</rt></ruby> <ruby>ἐπὶ<rt lang="en">upon</rt></ruby> <ruby>τῶν<rt lang="en">those</rt></ruby> <ruby>ἀσθενούντων.<rt lang="en">being sick</rt></ruby></span><span lang="en"><sup>2</sup>A large crowd followed him because they saw the signs he performed for the sick.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3666-3678" data-row="3"><span lang="grc"><ruby><sup>3</sup>ἀνῆλθεν<rt lang="en">went up</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>εἰς<rt lang="en">on</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>ὄρος<rt lang="en">mountain</rt></ruby> <ruby>Ἰησοῦς,<rt lang="en">Jesus</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐκεῖ<rt lang="en">there</rt></ruby> <ruby>ἐκάθητο<rt lang="en">he was sitting</rt></ruby> <ruby>μετὰ<rt lang="en">with</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>μαθητῶν<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ.<rt lang="en">of him</rt></ruby></span><span lang="en"><sup>3</sup>Jesus went up the mountain and sat down there with his disciples.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3679-3687" data-row="4"><span lang="grc"><ruby><sup>4</sup>ἦν<rt lang="en">was</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ἐγγὺς<rt lang="en">near</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>πάσχα,<rt lang="en">Passover</rt></ruby> <ruby>ἡ<rt lang="en">the</rt></ruby> <ruby>ἑορτὴ<rt lang="en">feast</rt></ruby> <ruby>τῶν<rt lang="en">of the</rt></ruby> <ruby>Ἰουδαίων.<rt lang="en">Jews</rt></ruby></span><span lang="en"><sup>4</sup>Passover, the Jewish festival, was near.</span></span></p>
+<article data-code="Jn5" aria-label="John 6:1–15, 5,000"><h2>John<small data-group="5,000">6:1–15</small></h2><div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3640-3651" data-row="1"><span lang="grc"><ruby><sup>1</sup>Μετὰ<rt lang="en">after</rt></ruby> <ruby>ταῦτα<rt lang="en">these things</rt></ruby> <ruby>ἀπῆλθεν<rt lang="en">went away</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>πέραν<rt lang="en">over</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>θαλάσσης<rt lang="en">sea</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>Γαλιλαίας<rt lang="en">of Galilee</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>Τιβεριάδος.<rt lang="en">of Tiberias</rt></ruby></span><span lang="en"><sup>1</sup>After this Jesus went to the other side of the Sea of Galilee, the Sea of Tiberias.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3652-3665" data-row="2"><span lang="grc"><ruby><sup>2</sup>ἠκολούθει<rt lang="en">was following</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>αὐτῷ<rt lang="en">him</rt></ruby> <ruby>ὄχλος<rt lang="en">a crowd</rt></ruby> <ruby>πολύς,<rt lang="en">great</rt></ruby> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἐθεώρουν<rt lang="en">they were seeing</rt></ruby> <ruby>τὰ<rt lang="en">the</rt></ruby> <ruby>σημεῖα<rt lang="en">signs</rt></ruby> <ruby>ἃ<rt lang="en">which</rt></ruby> <ruby>ἐποίει<rt lang="en">he was doing</rt></ruby> <ruby>ἐπὶ<rt lang="en">upon</rt></ruby> <ruby>τῶν<rt lang="en">those</rt></ruby> <ruby>ἀσθενούντων.<rt lang="en">being sick</rt></ruby></span><span lang="en"><sup>2</sup>A large crowd followed him because they saw the signs he performed for the sick.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3666-3678" data-row="3"><span lang="grc"><ruby><sup>3</sup>ἀνῆλθεν<rt lang="en">went up</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>εἰς<rt lang="en">on</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>ὄρος<rt lang="en">mountain</rt></ruby> <ruby>Ἰησοῦς,<rt lang="en">Jesus</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐκεῖ<rt lang="en">there</rt></ruby> <ruby>ἐκάθητο<rt lang="en">he was sitting</rt></ruby> <ruby>μετὰ<rt lang="en">with</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>μαθητῶν<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ.<rt lang="en">of him</rt></ruby></span><span lang="en"><sup>3</sup>Jesus went up the mountain and sat down there with his disciples.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3679-3687" data-row="4"><span lang="grc"><ruby><sup>4</sup>ἦν<rt lang="en">was</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ἐγγὺς<rt lang="en">near</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>πάσχα,<rt lang="en">Passover</rt></ruby> <ruby>ἡ<rt lang="en">the</rt></ruby> <ruby>ἑορτὴ<rt lang="en">feast</rt></ruby> <ruby>τῶν<rt lang="en">of the</rt></ruby> <ruby>Ἰουδαίων.<rt lang="en">Jews</rt></ruby></span><span lang="en"><sup>4</sup>Passover, the Jewish festival, was near.</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3688-3701" data-row="5"><span lang="grc"><ruby><sup>5</sup>ἐπάρας<rt lang="en">having lifted up</rt></ruby> <ruby>οὖν<rt lang="en">then</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ὀφθαλμοὺς<rt lang="en">eyes</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>θεασάμενος<rt lang="en">having seen</rt></ruby> <ruby>ὅτι<rt lang="en">that</rt></ruby> <ruby>πολὺς<rt lang="en">a great</rt></ruby> <ruby>ὄχλος<rt lang="en">crowd</rt></ruby> <ruby>ἔρχεται<rt lang="en">is coming</rt></ruby> <ruby>πρὸς<rt lang="en">to</rt></ruby> <ruby>αὐτὸν<rt lang="en">him</rt></ruby></span><span lang="en"><sup>5</sup>Jesus looked up and saw a large crowd coming towards him.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3702-3710" data-row="12"><span lang="grc"><ruby>λέγει<rt lang="en">he says</rt></ruby> <ruby>πρὸς<rt lang="en">to</rt></ruby> <ruby>Φίλιππον·<rt lang="en">Philip</rt></ruby> <span class="bit" data-links="buy"><ruby>Πόθεν<rt lang="en">from where</rt></ruby> <ruby>ἀγοράσωμεν<rt lang="en">shall we buy</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>φάγωσιν<rt lang="en">might eat</rt></ruby> <ruby>οὗτοι;<rt lang="en">these</rt></ruby></span></span><span lang="en">He says to Philip, <span class="bit" data-links="buy">“Where are we to buy bread for these people to eat?”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3711-3721" data-row="13"><span lang="grc"><ruby><sup>6</sup>τοῦτο<rt lang="en">this</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ἔλεγεν<rt lang="en">he was saying</rt></ruby> <ruby>πειράζων<rt lang="en">testing</rt></ruby> <ruby>αὐτόν,<rt lang="en">him</rt></ruby> <ruby>αὐτὸς<rt lang="en">he</rt></ruby> <ruby>γὰρ<rt lang="en">for</rt></ruby> <ruby>ᾔδει<rt lang="en">knew</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>ἔμελλεν<rt lang="en">he was about</rt></ruby> <ruby>ποιεῖν.<rt lang="en">to do</rt></ruby></span><span lang="en"><sup>6</sup>He said this to test him, for he himself knew what he was going to do.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3722-3735" data-row="14"><span lang="grc"><ruby><sup>7</sup>ἀπεκρίθη<rt lang="en">answered</rt></ruby> <ruby>αὐτῷ<rt lang="en">him</rt></ruby> <ruby>Φίλιππος·<rt lang="en">Philip</rt></ruby> <span class="bit" data-links="denarii"><ruby>Διακοσίων<rt lang="en">two hundred</rt></ruby> <ruby>δηναρίων<rt lang="en">denarii</rt></ruby></span> <ruby>ἄρτοι<rt lang="en">loaves</rt></ruby> <ruby>οὐκ<rt lang="en">not</rt></ruby> <ruby>ἀρκοῦσιν<rt lang="en">are sufficient</rt></ruby> <ruby>αὐτοῖς<rt lang="en">for them</rt></ruby> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>ἕκαστος<rt lang="en">each</rt></ruby> <ruby>βραχύ<rt lang="en">a little</rt></ruby> <ruby>τι<rt lang="en">something</rt></ruby> <ruby>λάβῃ.<rt lang="en">might receive</rt></ruby></span><span lang="en"><sup>7</sup>Philip replied, <span class="bit" data-links="denarii">“Two hundred denarii</span> worth of bread would be insufficient for everyone to receive even a little.”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3736-3764" data-row="16"><span lang="grc"><ruby><sup>8</sup>λέγει<rt lang="en">says</rt></ruby> <ruby>αὐτῷ<rt lang="en">to him</rt></ruby> <ruby>εἷς<rt lang="en">one</rt></ruby> <ruby>ἐκ<rt lang="en">of</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>μαθητῶν<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ,<rt lang="en">of him</rt></ruby> <ruby>Ἀνδρέας<rt lang="en">Andrew</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>ἀδελφὸς<rt lang="en">brother</rt></ruby> <ruby>Σίμωνος<rt lang="en">of Simon</rt></ruby> <ruby>Πέτρου·<rt lang="en">Peter</rt></ruby> <ruby><sup>9</sup>Ἔστιν<rt lang="en">is</rt></ruby> <ruby>παιδάριον<rt lang="en">a little boy</rt></ruby> <ruby>ὧδε<rt lang="en">here</rt></ruby> <ruby>ὃς<rt lang="en">who</rt></ruby> <ruby>ἔχει<rt lang="en">has</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>κριθίνους<rt lang="en">barley</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>δύο<rt lang="en">two</rt></ruby> <ruby>ὀψάρια·<rt lang="en">small fish</rt></ruby> <ruby>ἀλλὰ<rt lang="en">but</rt></ruby> <ruby>ταῦτα<rt lang="en">these</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>ἐστιν<rt lang="en">are</rt></ruby> <ruby>εἰς<rt lang="en">for</rt></ruby> <ruby>τοσούτους;<rt lang="en">so many</rt></ruby></span><span lang="en"><sup>8</sup>One of his disciples, Andrew, Simon Peter’s brother, says to him, <sup>9</sup>“There is a boy here with five barley loaves and two fish. But what are these for so many?”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3765-3771" data-row="18"><span lang="grc"><ruby><sup>10</sup>εἶπεν<rt lang="en">said</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς·<rt lang="en">Jesus</rt></ruby> <span class="bit" data-links="seating"><ruby>Ποιήσατε<rt lang="en">make</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἀνθρώπους<rt lang="en">men</rt></ruby> <ruby>ἀναπεσεῖν.<rt lang="en">to recline</rt></ruby></span></span><span lang="en"><sup>10</sup>Jesus said, <span class="bit" data-links="seating">“Have the people recline.”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3772-3778" data-row="19"><span lang="grc"><span class="bit" data-links="grass"><ruby>ἦν<rt lang="en">there was</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>χόρτος<rt lang="en">grass</rt></ruby> <ruby>πολὺς<rt lang="en">much</rt></ruby> <ruby>ἐν<rt lang="en">in</rt></ruby> <ruby>τῷ<rt lang="en">the</rt></ruby> <ruby>τόπῳ.<rt lang="en">place</rt></ruby></span></span><span lang="en"><span class="bit" data-links="grass">There was a lot of grass in the place.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3779-3782" data-row="20"><span lang="grc"><span class="bit" data-links="recline"><ruby>ἀνέπεσαν<rt lang="en">reclined</rt></ruby> <ruby>οὖν<rt lang="en">therefore</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>ἄνδρες<rt lang="en">men</rt></ruby></span></span><span lang="en"><span class="bit" data-links="recline">So the men reclined,</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3783-3786" data-row="26"><span lang="grc"><ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>ἀριθμὸν<rt lang="en">number</rt></ruby> <ruby>ὡς<rt lang="en">about</rt></ruby> <ruby>πεντακισχίλιοι.<rt lang="en">five thousand</rt></ruby></span><span lang="en">about five thousand in number.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3787-3797" data-row="21"><span lang="grc"><ruby><sup>11</sup>ἔλαβεν<rt lang="en">took</rt></ruby> <ruby>οὖν<rt lang="en">then</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="thanks"><ruby>εὐχαριστήσας<rt lang="en">having given thanks</rt></ruby></span> <ruby>διέδωκεν<rt lang="en">he distributed</rt></ruby> <ruby>τοῖς<rt lang="en">to those</rt></ruby> <ruby>ἀνακειμένοις,<rt lang="en">reclining</rt></ruby></span><span lang="en"><sup>11</sup>Jesus took the loaves, <span class="bit" data-links="thanks">gave thanks</span> and distributed them to those reclining,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3798-3804" data-row="22"><span lang="grc"><ruby>ὁμοίως<rt lang="en">likewise</rt></ruby> <ruby>καὶ<rt lang="en">also</rt></ruby> <ruby>ἐκ<rt lang="en">of</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>ὀψαρίων<rt lang="en">small fish</rt></ruby> <ruby>ὅσον<rt lang="en">as much as</rt></ruby> <ruby>ἤθελον.<rt lang="en">they wished</rt></ruby></span><span lang="en">and likewise as much of the fish as they wanted.</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3805-3807" data-row="23"><span lang="grc"><ruby><sup>12</sup>ὡς<rt lang="en">when</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ἐνεπλήσθησαν<rt lang="en">they were filled</rt></ruby></span><span lang="en"><sup>12</sup>When they had eaten their fill,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3808-3819" data-row="24"><span lang="grc"><ruby>λέγει<rt lang="en">he says</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>μαθηταῖς<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ·<rt lang="en">of him</rt></ruby> <ruby>Συναγάγετε<rt lang="en">gather together</rt></ruby> <ruby>τὰ<rt lang="en">the</rt></ruby> <ruby>περισσεύσαντα<rt lang="en">left over</rt></ruby> <ruby>κλάσματα,<rt lang="en">fragments</rt></ruby> <ruby>ἵνα<rt lang="en">so that</rt></ruby> <ruby>μή<rt lang="en">not</rt></ruby> <ruby>τι<rt lang="en">anything</rt></ruby> <ruby>ἀπόληται.<rt lang="en">may be lost</rt></ruby></span><span lang="en">he says to his disciples, “Gather the leftover fragments so that nothing is lost.”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3820-3836" data-row="25"><span lang="grc"><ruby><sup>13</sup>συνήγαγον<rt lang="en">they gathered</rt></ruby> <ruby>οὖν,<rt lang="en">therefore</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐγέμισαν<rt lang="en">filled</rt></ruby> <ruby>δώδεκα<rt lang="en">twelve</rt></ruby> <ruby>κοφίνους<rt lang="en">hand-baskets</rt></ruby> <ruby>κλασμάτων<rt lang="en">of fragments</rt></ruby> <ruby>ἐκ<rt lang="en">from</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>πέντε<rt lang="en">five</rt></ruby> <ruby>ἄρτων<rt lang="en">loaves</rt></ruby> <ruby>τῶν<rt lang="en">the</rt></ruby> <ruby>κριθίνων<rt lang="en">barley</rt></ruby> <ruby>ἃ<rt lang="en">which</rt></ruby> <ruby>ἐπερίσσευσαν<rt lang="en">remained</rt></ruby> <ruby>τοῖς<rt lang="en">to those</rt></ruby> <ruby>βεβρωκόσιν.<rt lang="en">having eaten</rt></ruby></span><span lang="en"><sup>13</sup>They gathered them and filled twelve baskets with fragments of the five barley loaves left over by those who had eaten.</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3837-3855" data-row="28"><span lang="grc"><ruby><sup>14</sup>οἱ<rt lang="en">the</rt></ruby> <ruby>οὖν<rt lang="en">therefore</rt></ruby> <ruby>ἄνθρωποι<rt lang="en">people</rt></ruby> <ruby>ἰδόντες<rt lang="en">having seen</rt></ruby> <ruby>ὃ<rt lang="en">what</rt></ruby> <ruby>ἐποίησεν<rt lang="en">he had done</rt></ruby> <ruby>σημεῖον<rt lang="en">sign</rt></ruby> <ruby>ἔλεγον<rt lang="en">were saying</rt></ruby> <ruby>ὅτι<rt lang="en">that</rt></ruby> <ruby>Οὗτός<rt lang="en">this</rt></ruby> <ruby>ἐστιν<rt lang="en">is</rt></ruby> <ruby>ἀληθῶς<rt lang="en">truly</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>προφήτης<rt lang="en">prophet</rt></ruby> <ruby>ὁ<rt lang="en">who</rt></ruby> <ruby>ἐρχόμενος<rt lang="en">is coming</rt></ruby> <ruby>εἰς<rt lang="en">into</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>κόσμον.<rt lang="en">world</rt></ruby></span><span lang="en"><sup>14</sup>When the people saw the sign he performed, they said, “This really is the prophet who is coming into the world.”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Jn5.3856-3874" data-row="29"><span lang="grc"><ruby><sup>15</sup>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>οὖν<rt lang="en">therefore</rt></ruby> <ruby>γνοὺς<rt lang="en">having known</rt></ruby> <ruby>ὅτι<rt lang="en">that</rt></ruby> <ruby>μέλλουσιν<rt lang="en">they are about</rt></ruby> <ruby>ἔρχεσθαι<rt lang="en">to come</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἁρπάζειν<rt lang="en">to seize</rt></ruby> <ruby>αὐτὸν<rt lang="en">him</rt></ruby> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>ποιήσωσιν<rt lang="en">they might make</rt></ruby> <ruby>βασιλέα<rt lang="en">king</rt></ruby> <ruby>ἀνεχώρησεν<rt lang="en">withdrew</rt></ruby> <ruby>πάλιν<rt lang="en">again</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>ὄρος<rt lang="en">mountain</rt></ruby> <ruby>αὐτὸς<rt lang="en">himself</rt></ruby> <ruby>μόνος.<rt lang="en">alone</rt></ruby></span><span lang="en"><sup>15</sup>Knowing that they were about to come and seize him to make him king, Jesus withdrew again to the mountain alone.</span></span></p></div></article>
-<article data-code="Mt4" aria-label="Matthew 15:32–38, 4,000">
-    <h2>Matthew <small>15:32–38</small></h2>
-    <div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9102-9124" data-row="6"><span lang="grc"><ruby><sup>32</sup>Ὁ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>προσκαλεσάμενος<rt lang="en">having summoned</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>μαθητὰς<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ<rt lang="en">of him</rt></ruby> <ruby>εἶπεν·<rt lang="en">said</rt></ruby> <span class="bit" data-links="compassion"><ruby>Σπλαγχνίζομαι<rt lang="en">I feel compassion</rt></ruby> <ruby>ἐπὶ<rt lang="en">toward</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>ὄχλον,<rt lang="en">crowd</rt></ruby></span> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>ἡμέραι<rt lang="en">days</rt></ruby> <ruby>τρεῖς<rt lang="en">three</rt></ruby> <ruby>προσμένουσίν<rt lang="en">they continue</rt></ruby> <ruby>μοι<rt lang="en">with me</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>οὐκ<rt lang="en">not</rt></ruby> <ruby>ἔχουσιν<rt lang="en">they have</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν·<rt lang="en">they might eat</rt></ruby></span><span lang="en"><sup>32</sup>Jesus called his disciples over and said, “<span class="bit" data-links="compassion">I feel compassion for the crowd</span> because they have stayed with me for three days now and have nothing to eat.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9125-9135" data-row="7"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀπολῦσαι<rt lang="en">to send away</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>νήστεις<rt lang="en">hungry</rt></ruby> <ruby>οὐ<rt lang="en">not</rt></ruby> <ruby>θέλω,<rt lang="en">I am willing</rt></ruby> <ruby>μήποτε<rt lang="en">lest</rt></ruby> <ruby>ἐκλυθῶσιν<rt lang="en">they may faint</rt></ruby> <ruby>ἐν<rt lang="en">on</rt></ruby> <ruby>τῇ<rt lang="en">the</rt></ruby> <ruby>ὁδῷ.<rt lang="en">way</rt></ruby></span><span lang="en">I am unwilling to send them away hungry, in case they collapse on the road.”</span></span></p>
+<article data-code="Mt4" aria-label="Matthew 15:32–38, 4,000"><h2>Matthew<small data-group="4,000">15:32–38</small></h2><div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9102-9124" data-row="6"><span lang="grc"><ruby><sup>32</sup>Ὁ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>Ἰησοῦς<rt lang="en">Jesus</rt></ruby> <ruby>προσκαλεσάμενος<rt lang="en">having summoned</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>μαθητὰς<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ<rt lang="en">of him</rt></ruby> <ruby>εἶπεν·<rt lang="en">said</rt></ruby> <span class="bit" data-links="compassion"><ruby>Σπλαγχνίζομαι<rt lang="en">I feel compassion</rt></ruby> <ruby>ἐπὶ<rt lang="en">toward</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>ὄχλον,<rt lang="en">crowd</rt></ruby></span> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>ἡμέραι<rt lang="en">days</rt></ruby> <ruby>τρεῖς<rt lang="en">three</rt></ruby> <ruby>προσμένουσίν<rt lang="en">they continue</rt></ruby> <ruby>μοι<rt lang="en">with me</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>οὐκ<rt lang="en">not</rt></ruby> <ruby>ἔχουσιν<rt lang="en">they have</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν·<rt lang="en">they might eat</rt></ruby></span><span lang="en"><sup>32</sup>Jesus called his disciples over and said, “<span class="bit" data-links="compassion">I feel compassion for the crowd</span> because they have stayed with me for three days now and have nothing to eat.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9125-9135" data-row="7"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀπολῦσαι<rt lang="en">to send away</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>νήστεις<rt lang="en">hungry</rt></ruby> <ruby>οὐ<rt lang="en">not</rt></ruby> <ruby>θέλω,<rt lang="en">I am willing</rt></ruby> <ruby>μήποτε<rt lang="en">lest</rt></ruby> <ruby>ἐκλυθῶσιν<rt lang="en">they may faint</rt></ruby> <ruby>ἐν<rt lang="en">on</rt></ruby> <ruby>τῇ<rt lang="en">the</rt></ruby> <ruby>ὁδῷ.<rt lang="en">way</rt></ruby></span><span lang="en">I am unwilling to send them away hungry, in case they collapse on the road.”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9136-9150" data-row="12"><span lang="grc"><ruby><sup>33</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>λέγουσιν<rt lang="en">say</rt></ruby> <ruby>αὐτῷ<rt lang="en">to him</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>μαθηταί·<rt lang="en">disciples</rt></ruby> <ruby>Πόθεν<rt lang="en">from where</rt></ruby> <ruby>ἡμῖν<rt lang="en">to us</rt></ruby> <ruby>ἐν<rt lang="en">in</rt></ruby> <ruby>ἐρημίᾳ<rt lang="en">a wilderness</rt></ruby> <ruby>ἄρτοι<rt lang="en">loaves</rt></ruby> <ruby>τοσοῦτοι<rt lang="en">so many</rt></ruby> <ruby>ὥστε<rt lang="en">as</rt></ruby> <ruby>χορτάσαι<rt lang="en">to satisfy</rt></ruby> <ruby>ὄχλον<rt lang="en">a crowd</rt></ruby> <ruby>τοσοῦτον;<rt lang="en">so great</rt></ruby></span><span lang="en"><sup>33</sup>The disciples say to him, “Where could we get enough loaves in a deserted place to satisfy such a crowd?”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9151-9158" data-row="15"><span lang="grc"><ruby><sup>34</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>λέγει<rt lang="en">says</rt></ruby> <ruby>αὐτοῖς<rt lang="en">to them</rt></ruby> <ruby>ὁ<rt lang="en">the</rt></ruby> <ruby>Ἰησοῦς·<rt lang="en">Jesus</rt></ruby> <span class="bit" data-links="loaves"><ruby>Πόσους<rt lang="en">how many</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>ἔχετε;<rt lang="en">have you</rt></ruby></span></span><span lang="en"><sup>34</sup>Jesus says to them, <span class="bit" data-links="loaves">“How many loaves do you have?”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9159-9165" data-row="16"><span lang="grc"><ruby>οἱ<rt lang="en">they</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>εἶπαν·<rt lang="en">said</rt></ruby> <ruby>Ἑπτά,<rt lang="en">seven</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="fish"><ruby>ὀλίγα<rt lang="en">a few</rt></ruby> <ruby>ἰχθύδια.<rt lang="en">small fish</rt></ruby></span></span><span lang="en">They said, “Seven, and <span class="bit" data-links="fish">a few small fish.”</span></span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9166-9173" data-row="18"><span lang="grc"><span class="bit" data-links="seating"><ruby><sup>35</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>παραγγείλας<rt lang="en">having ordered</rt></ruby> <ruby>τῷ<rt lang="en">the</rt></ruby> <ruby>ὄχλῳ<rt lang="en">crowd</rt></ruby> <ruby>ἀναπεσεῖν<rt lang="en">to recline</rt></ruby></span> <span class="bit" data-links="ground"><ruby>ἐπὶ<rt lang="en">on</rt></ruby> <ruby>τὴν<rt lang="en">the</rt></ruby> <ruby>γῆν<rt lang="en">ground</rt></ruby></span></span><span lang="en"><span class="bit" data-links="seating"><sup>35</sup>Having directed the crowd to recline</span> <span class="bit" data-links="ground">on the ground,</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9174-9192" data-row="21"><span lang="grc"><ruby><sup>36</sup>ἔλαβεν<rt lang="en">he took</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἑπτὰ<rt lang="en">seven</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἰχθύας<rt lang="en">fish</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <span class="bit" data-links="thanks"><ruby>εὐχαριστήσας<rt lang="en">having given thanks</rt></ruby></span> <span class="bit" data-links="breaking"><ruby>ἔκλασεν<rt lang="en">he broke</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐδίδου<rt lang="en">was giving</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>μαθηταῖς<rt lang="en">disciples</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>μαθηταὶ<rt lang="en">disciples</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>ὄχλοις.<rt lang="en">crowds</rt></ruby></span><span lang="en"><sup>36</sup>he took the seven loaves and the fish, <span class="bit" data-links="thanks">gave thanks,</span> <span class="bit" data-links="breaking">broke them</span> and kept giving them to the disciples, and the disciples to the crowds.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9193-9197" data-row="23"><span lang="grc"><ruby><sup>37</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἔφαγον<rt lang="en">ate</rt></ruby> <ruby>πάντες<rt lang="en">all</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐχορτάσθησαν,<rt lang="en">were satisfied</rt></ruby></span><span lang="en"><sup>37</sup>They all ate and were satisfied,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9198-9206" data-row="25"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>τὸ<rt lang="en">the</rt></ruby> <ruby>περισσεῦον<rt lang="en">remaining</rt></ruby> <ruby>τῶν<rt lang="en">of the</rt></ruby> <ruby>κλασμάτων<rt lang="en">fragments</rt></ruby> <ruby>ἦραν<rt lang="en">they took up</rt></ruby> <ruby>ἑπτὰ<rt lang="en">seven</rt></ruby> <ruby>σπυρίδας<rt lang="en">baskets</rt></ruby> <ruby>πλήρεις.<rt lang="en">full</rt></ruby></span><span lang="en">and they picked up what remained of the fragments, seven full baskets.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mt4.9207-9216" data-row="26"><span lang="grc"><ruby><sup>38</sup>οἱ<rt lang="en">those</rt></ruby> <ruby>δὲ<rt lang="en">then</rt></ruby> <ruby>ἐσθίοντες<rt lang="en">eating</rt></ruby> <ruby>ἦσαν<rt lang="en">were</rt></ruby> <ruby>τετρακισχίλιοι<rt lang="en">four thousand</rt></ruby> <ruby>ἄνδρες<rt lang="en">men</rt></ruby> <span class="bit" data-links="exclusion"><ruby>χωρὶς<rt lang="en">besides</rt></ruby> <ruby>γυναικῶν<rt lang="en">women</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>παιδίων.<rt lang="en">children</rt></ruby></span></span><span lang="en"><sup>38</sup>Those eating were four thousand men, <span class="bit" data-links="exclusion">besides women and children.</span></span></span></p></div></article>
-<article data-code="Mk4" aria-label="Mark 8:1–9, 4,000">
-    <h2>Mark <small>8:1–9</small></h2>
-    <div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4746-4778" data-row="6"><span lang="grc"><ruby><sup>1</sup>Ἐν<rt lang="en">in</rt></ruby> <ruby>ἐκείναις<rt lang="en">those</rt></ruby> <ruby>ταῖς<rt lang="en">the</rt></ruby> <ruby>ἡμέραις<rt lang="en">days</rt></ruby> <ruby>πάλιν<rt lang="en">again</rt></ruby> <ruby>πολλοῦ<rt lang="en">great</rt></ruby> <ruby>ὄχλου<rt lang="en">crowd</rt></ruby> <ruby>ὄντος<rt lang="en">being</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>μὴ<rt lang="en">not</rt></ruby> <ruby>ἐχόντων<rt lang="en">having</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν,<rt lang="en">they might eat</rt></ruby> <ruby>προσκαλεσάμενος<rt lang="en">having summoned</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>μαθητὰς<rt lang="en">disciples</rt></ruby> <ruby>λέγει<rt lang="en">he says</rt></ruby> <ruby>αὐτοῖς·<rt lang="en">to them</rt></ruby> <span class="bit" data-links="compassion"><ruby><sup>2</sup>Σπλαγχνίζομαι<rt lang="en">I feel compassion</rt></ruby> <ruby>ἐπὶ<rt lang="en">upon</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>ὄχλον<rt lang="en">crowd</rt></ruby></span> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>ἡμέραι<rt lang="en">days</rt></ruby> <ruby>τρεῖς<rt lang="en">three</rt></ruby> <ruby>προσμένουσίν<rt lang="en">they continue</rt></ruby> <ruby>μοι<rt lang="en">with me</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>οὐκ<rt lang="en">not</rt></ruby> <ruby>ἔχουσιν<rt lang="en">they have</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν·<rt lang="en">they might eat</rt></ruby></span><span lang="en"><sup>1</sup>In those days, when again there was a large crowd with nothing to eat, he called the disciples over and said to them, <sup>2</sup>“<span class="bit" data-links="compassion">I feel compassion for the crowd</span> because they have stayed with me for three days now and have nothing to eat.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4779-4790" data-row="7"><span lang="grc"><ruby><sup>3</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐὰν<rt lang="en">if</rt></ruby> <ruby>ἀπολύσω<rt lang="en">I send away</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>νήστεις<rt lang="en">hungry</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>οἶκον<rt lang="en">home</rt></ruby> <ruby>αὐτῶν,<rt lang="en">of them</rt></ruby> <ruby>ἐκλυθήσονται<rt lang="en">they will faint</rt></ruby> <ruby>ἐν<rt lang="en">on</rt></ruby> <ruby>τῇ<rt lang="en">the</rt></ruby> <ruby>ὁδῷ·<rt lang="en">way</rt></ruby></span><span lang="en"><sup>3</sup>If I send them home hungry, they will collapse on the road.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4791-4796" data-row="8"><span lang="grc"><ruby>καί<rt lang="en">and</rt></ruby> <ruby>τινες<rt lang="en">some</rt></ruby> <ruby>αὐτῶν<rt lang="en">of them</rt></ruby> <ruby>ἀπὸ<rt lang="en">from</rt></ruby> <ruby>μακρόθεν<rt lang="en">afar</rt></ruby> <ruby>ἥκασιν.<rt lang="en">they have come</rt></ruby></span><span lang="en">Some of them have come from far away.”</span></span></p>
+<article data-code="Mk4" aria-label="Mark 8:1–9, 4,000"><h2>Mark<small data-group="4,000">8:1–9</small></h2><div class="text"><p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4746-4778" data-row="6"><span lang="grc"><ruby><sup>1</sup>Ἐν<rt lang="en">in</rt></ruby> <ruby>ἐκείναις<rt lang="en">those</rt></ruby> <ruby>ταῖς<rt lang="en">the</rt></ruby> <ruby>ἡμέραις<rt lang="en">days</rt></ruby> <ruby>πάλιν<rt lang="en">again</rt></ruby> <ruby>πολλοῦ<rt lang="en">great</rt></ruby> <ruby>ὄχλου<rt lang="en">crowd</rt></ruby> <ruby>ὄντος<rt lang="en">being</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>μὴ<rt lang="en">not</rt></ruby> <ruby>ἐχόντων<rt lang="en">having</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν,<rt lang="en">they might eat</rt></ruby> <ruby>προσκαλεσάμενος<rt lang="en">having summoned</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>μαθητὰς<rt lang="en">disciples</rt></ruby> <ruby>λέγει<rt lang="en">he says</rt></ruby> <ruby>αὐτοῖς·<rt lang="en">to them</rt></ruby> <span class="bit" data-links="compassion"><ruby><sup>2</sup>Σπλαγχνίζομαι<rt lang="en">I feel compassion</rt></ruby> <ruby>ἐπὶ<rt lang="en">upon</rt></ruby> <ruby>τὸν<rt lang="en">the</rt></ruby> <ruby>ὄχλον<rt lang="en">crowd</rt></ruby></span> <ruby>ὅτι<rt lang="en">because</rt></ruby> <ruby>ἤδη<rt lang="en">already</rt></ruby> <ruby>ἡμέραι<rt lang="en">days</rt></ruby> <ruby>τρεῖς<rt lang="en">three</rt></ruby> <ruby>προσμένουσίν<rt lang="en">they continue</rt></ruby> <ruby>μοι<rt lang="en">with me</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>οὐκ<rt lang="en">not</rt></ruby> <ruby>ἔχουσιν<rt lang="en">they have</rt></ruby> <ruby>τί<rt lang="en">what</rt></ruby> <ruby>φάγωσιν·<rt lang="en">they might eat</rt></ruby></span><span lang="en"><sup>1</sup>In those days, when again there was a large crowd with nothing to eat, he called the disciples over and said to them, <sup>2</sup>“<span class="bit" data-links="compassion">I feel compassion for the crowd</span> because they have stayed with me for three days now and have nothing to eat.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4779-4790" data-row="7"><span lang="grc"><ruby><sup>3</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐὰν<rt lang="en">if</rt></ruby> <ruby>ἀπολύσω<rt lang="en">I send away</rt></ruby> <ruby>αὐτοὺς<rt lang="en">them</rt></ruby> <ruby>νήστεις<rt lang="en">hungry</rt></ruby> <ruby>εἰς<rt lang="en">to</rt></ruby> <ruby>οἶκον<rt lang="en">home</rt></ruby> <ruby>αὐτῶν,<rt lang="en">of them</rt></ruby> <ruby>ἐκλυθήσονται<rt lang="en">they will faint</rt></ruby> <ruby>ἐν<rt lang="en">on</rt></ruby> <ruby>τῇ<rt lang="en">the</rt></ruby> <ruby>ὁδῷ·<rt lang="en">way</rt></ruby></span><span lang="en"><sup>3</sup>If I send them home hungry, they will collapse on the road.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4791-4796" data-row="8"><span lang="grc"><ruby>καί<rt lang="en">and</rt></ruby> <ruby>τινες<rt lang="en">some</rt></ruby> <ruby>αὐτῶν<rt lang="en">of them</rt></ruby> <ruby>ἀπὸ<rt lang="en">from</rt></ruby> <ruby>μακρόθεν<rt lang="en">afar</rt></ruby> <ruby>ἥκασιν.<rt lang="en">they have come</rt></ruby></span><span lang="en">Some of them have come from far away.”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4797-4812" data-row="12"><span lang="grc"><ruby><sup>4</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀπεκρίθησαν<rt lang="en">answered</rt></ruby> <ruby>αὐτῷ<rt lang="en">him</rt></ruby> <ruby>οἱ<rt lang="en">the</rt></ruby> <ruby>μαθηταὶ<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ<rt lang="en">of him</rt></ruby> <ruby>ὅτι<rt lang="en">that</rt></ruby> <ruby>Πόθεν<rt lang="en">from where</rt></ruby> <ruby>τούτους<rt lang="en">these</rt></ruby> <ruby>δυνήσεταί<rt lang="en">will be able</rt></ruby> <ruby>τις<rt lang="en">anyone</rt></ruby> <ruby>ὧδε<rt lang="en">here</rt></ruby> <ruby>χορτάσαι<rt lang="en">to satisfy</rt></ruby> <ruby>ἄρτων<rt lang="en">with bread</rt></ruby> <ruby>ἐπ’<rt lang="en">in</rt></ruby> <ruby>ἐρημίας;<rt lang="en">wilderness</rt></ruby></span><span lang="en"><sup>4</sup>His disciples replied, “Where could anyone get bread to satisfy these people here in the wilderness?”</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4813-4818" data-row="15"><span lang="grc"><ruby><sup>5</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἠρώτα<rt lang="en">he was asking</rt></ruby> <ruby>αὐτούς·<rt lang="en">them</rt></ruby> <span class="bit" data-links="loaves"><ruby>Πόσους<rt lang="en">how many</rt></ruby> <ruby>ἔχετε<rt lang="en">have you</rt></ruby> <ruby>ἄρτους;<rt lang="en">loaves</rt></ruby></span></span><span lang="en"><sup>5</sup>He asked them, <span class="bit" data-links="loaves">“How many loaves do you have?”</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4819-4822" data-row="16"><span lang="grc"><ruby>οἱ<rt lang="en">they</rt></ruby> <ruby>δὲ<rt lang="en">and</rt></ruby> <ruby>εἶπαν·<rt lang="en">said</rt></ruby> <ruby>Ἑπτά.<rt lang="en">seven</rt></ruby></span><span lang="en">They said, “Seven.”</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4823-4830" data-row="18"><span lang="grc"><span class="bit" data-links="seating"><ruby><sup>6</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>παραγγέλλει<rt lang="en">he directs</rt></ruby> <ruby>τῷ<rt lang="en">the</rt></ruby> <ruby>ὄχλῳ<rt lang="en">crowd</rt></ruby> <ruby>ἀναπεσεῖν<rt lang="en">to recline</rt></ruby></span> <span class="bit" data-links="ground"><ruby>ἐπὶ<rt lang="en">on</rt></ruby> <ruby>τῆς<rt lang="en">the</rt></ruby> <ruby>γῆς·<rt lang="en">ground</rt></ruby></span></span><span lang="en"><span class="bit" data-links="seating"><sup>6</sup>He directs the crowd to recline</span> <span class="bit" data-links="ground">on the ground.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4831-4848" data-row="21"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>λαβὼν<rt lang="en">having taken</rt></ruby> <ruby>τοὺς<rt lang="en">the</rt></ruby> <ruby>ἑπτὰ<rt lang="en">seven</rt></ruby> <ruby>ἄρτους<rt lang="en">loaves</rt></ruby> <span class="bit" data-links="thanks"><ruby>εὐχαριστήσας<rt lang="en">having given thanks</rt></ruby></span> <span class="bit" data-links="breaking"><ruby>ἔκλασεν<rt lang="en">he broke</rt></ruby></span> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐδίδου<rt lang="en">he kept giving</rt></ruby> <ruby>τοῖς<rt lang="en">to the</rt></ruby> <ruby>μαθηταῖς<rt lang="en">disciples</rt></ruby> <ruby>αὐτοῦ<rt lang="en">of him</rt></ruby> <ruby>ἵνα<rt lang="en">that</rt></ruby> <ruby>παρατιθῶσιν<rt lang="en">they might serve</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>παρέθηκαν<rt lang="en">they served</rt></ruby> <ruby>τῷ<rt lang="en">the</rt></ruby> <ruby>ὄχλῳ.<rt lang="en">crowd</rt></ruby></span><span lang="en">Taking the seven loaves, he <span class="bit" data-links="thanks">gave thanks,</span> <span class="bit" data-links="breaking">broke them</span> and kept giving them to his disciples to serve. They served the crowd.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4849-4852" data-row="22"><span lang="grc"><ruby><sup>7</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>εἶχον<rt lang="en">they had</rt></ruby> <span class="bit" data-links="fish"><ruby>ἰχθύδια<rt lang="en">small fish</rt></ruby> <ruby>ὀλίγα·<rt lang="en">a few</rt></ruby></span></span><span lang="en"><sup>7</sup>They also had <span class="bit" data-links="fish">a few small fish.</span></span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4853-4859" data-row="22"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>εὐλογήσας<rt lang="en">having blessed</rt></ruby> <ruby>αὐτὰ<rt lang="en">them</rt></ruby> <ruby>εἶπεν<rt lang="en">he said</rt></ruby> <ruby>καὶ<rt lang="en">also</rt></ruby> <ruby>ταῦτα<rt lang="en">these</rt></ruby> <ruby>παρατιθέναι.<rt lang="en">to serve</rt></ruby></span><span lang="en">After blessing them, he said to serve these too.</span></span></p>
 <p><span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4860-4863" data-row="23"><span lang="grc"><ruby><sup>8</sup>καὶ<rt lang="en">and</rt></ruby> <ruby>ἔφαγον<rt lang="en">they ate</rt></ruby> <ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἐχορτάσθησαν,<rt lang="en">were satisfied</rt></ruby></span><span lang="en"><sup>8</sup>They ate and were satisfied,</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4864-4869" data-row="25"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἦραν<rt lang="en">they took up</rt></ruby> <ruby>περισσεύματα<rt lang="en">leftovers</rt></ruby> <ruby>κλασμάτων<rt lang="en">of fragments</rt></ruby> <ruby>ἑπτὰ<rt lang="en">seven</rt></ruby> <ruby>σπυρίδας.<rt lang="en">baskets</rt></ruby></span><span lang="en">and they picked up seven baskets of leftover fragments.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4870-4873" data-row="26"><span lang="grc"><ruby><sup>9</sup>ἦσαν<rt lang="en">there were</rt></ruby> <ruby>δὲ<rt lang="en">now</rt></ruby> <ruby>ὡς<rt lang="en">about</rt></ruby> <ruby>τετρακισχίλιοι.<rt lang="en">four thousand</rt></ruby></span><span lang="en"><sup>9</sup>There were about four thousand.</span></span> <span class="unit" tabindex="0" role="button" aria-pressed="false" data-key="Mk4.4874-4876" data-row="27"><span lang="grc"><ruby>καὶ<rt lang="en">and</rt></ruby> <ruby>ἀπέλυσεν<rt lang="en">he sent away</rt></ruby> <ruby>αὐτούς.<rt lang="en">them</rt></ruby></span><span lang="en">He dismissed them.</span></span></p></div></article>
@@ -164,185 +690,295 @@ footer{gap:5px}#release:disabled{display:none}
 <p>Click or tap to pin. Select a different passage to change the pin. Click the pinned passage again, press Escape, or use Unpin to resume hovering. Keyboard readers can use Tab and Enter.</p>
 <p>Each column scrolls independently. With <b>Follow matches</b> enabled, pause on a passage to bring hidden parallels into view. On a narrow screen, pin the text and swipe sideways through the columns.</p>
 <p>Verse numbers mark the text’s location. Luke begins partway through 9:10. Try the number of people in Luke 9:14 to see how its position changes elsewhere.</p>
-<p><b>Phrase links</b> follows the dotted phrases independently. Within Mark 6:40 try the reclining, the clusters, the hundred and the fifty. One phrase can carry two links, as with “in groups” in Luke 9:14. Pin to read the explanation. Use the menu to inspect a single link.</p>
+<p><b>Phrase links</b> follow the dotted phrases independently. Within Mark 6:40 try the reclining, the clusters, the hundred and the fifty. One phrase can carry two links, as with “in groups” in Luke 9:14. Pin to read the explanation. Use the menu to inspect a single link.</p>
 <p>Elsewhere, and with Phrase links off, the highlights follow the 29 reviewed rows in the <a href="concordance.html">concordance</a>. A single green highlight means no counterpart was assigned at that level.</p>
+
 <p><b>Interlinear</b> keeps Greek word order. Read down for the sense of one word. Square brackets mark supplied English. Some Greek words need several English words, and expressions can have a different sense as a whole. Highlights still compare phrases or rows across accounts.</p>
 <p><b>English</b> follows the sense of the sentence and may change the word order. In Luke 9:12, προσελθόντες means “having come up” and οἱ δώδεκα means “the Twelve.” The English reads “The Twelve approached.”</p>
 <h3>Sources and licenses</h3>
 <p>Word glosses adapted from the <a href="https://interlinearbible.com/">Berean Interlinear Bible</a> via MACULA Greek. Project edits with AI assistance supply missing glosses, separate combined expressions and adjust wording and capitalization.</p>
 <p>Greek text from the <a href="https://github.com/Faithlife/SBLGNT">SBL Greek New Testament</a>, edited by Michael W. Holmes, © 2010 Society of Biblical Literature and Logos Bible Software.</p>
 <p>MACULA Greek Linguistic Datasets, available at <a href="https://github.com/Clear-Bible/macula-greek/">https://github.com/Clear-Bible/macula-greek/</a>. © 2022–2024 Biblica, Inc. See the <a href="https://github.com/Clear-Bible/macula-greek/blob/main/LICENSE.md">dataset credits</a>.</p>
-<p>The Greek edition and the linguistic annotations used here are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> and provided without warranty. The text is excerpted and respaced. Paragraphs, sentence divisions and phrase highlights have been adapted for comparison. English working translations, proposed alignments and notes were prepared for this project with AI assistance. No endorsement by the source publishers is implied.</p>
+<p>The Greek edition and the linguistic annotations used here are licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> and provided without warranty. The text is excerpted and respaced. Paragraphs, sentence divisions and phrase highlights have been adapted for comparison. English working translations, proposed alignments and notes were prepared for this project with AI assistance. No endorsement by the source publishers is implied.</p><p>Provisional reference study. The links are editorial proposals. No direction of dependence is assumed.</p>
 </dialog>
+
+<script id="study-data" type="application/json">{"titles":{"1":"Withdrawal or crossing","2":"The crowd follows","3":"Ascent and sitting","4":"Passover approaches","5":"Seeing or welcoming the crowd","6":"Three days with Jesus and no food left","7":"Risk of collapse on the road","8":"A long journey","9":"The hour grows late","10":"Send the crowd away","11":"Give them food yourselves","12":"Where can bread be found?","13":"A test for Philip","14":"Two hundred denarii","15":"How many loaves?","16":"Available provisions","17":"Bring them here","18":"Instruction to recline","19":"Grass at the site","20":"The crowd reclines","21":"Bread taken and distributed","22":"Fish served separately in the telling","23":"Eating to satisfaction","24":"Collect the fragments","25":"Baskets of leftovers","26":"Number of people","27":"Dismissal","28":"The crowd names a prophet","29":"Withdrawal from kingship"},"links":{"recline":{"title":"The crowd reclines","note":"Mark and John describe the people reclining. Luke describes the disciples seating everyone, which reports the execution of the instruction.","parts":[{"link":"recline","account":"Mk5","parent":"Mk5.3868-3876","row":"20","first":3868,"last":3869,"start_ref":"6:40!1","end_ref":"6:40!2","greek":"καὶ ἀνέπεσαν","english":"They reclined"},{"link":"recline","account":"Lk5","parent":"Lk5.7306-7311","row":"20","first":7306,"last":7311,"start_ref":"9:15!1","end_ref":"9:15!6","greek":"καὶ ἐποίησαν οὕτως καὶ κατέκλιναν ἅπαντας.","english":"They did so and had everyone recline."},{"link":"recline","account":"Jn5","parent":"Jn5.3779-3782","row":"20","first":3779,"last":3782,"start_ref":"6:10!15","end_ref":"6:10!18","greek":"ἀνέπεσαν οὖν οἱ ἄνδρες","english":"So the men reclined,"}]},"clusters":{"title":"Clusters in the report and groups in the instruction","note":"Mark describes the arrangement after the command. Luke puts the grouping in the command itself.","parts":[{"link":"clusters","account":"Mk5","parent":"Mk5.3868-3876","row":"20","first":3870,"last":3871,"start_ref":"6:40!3","end_ref":"6:40!4","greek":"πρασιαὶ πρασιαὶ","english":"in clusters"},{"link":"clusters","account":"Lk5","parent":"Lk5.7294-7305","row":"18","first":7302,"last":7302,"start_ref":"9:14!14","end_ref":"9:14!14","greek":"κλισίας","english":"in groups"}]},"group-order":{"title":"Groups in the instruction","note":"Both commands specify grouping. Luke’s κλισίας also has a separate link to the description in Mark 6:40.","parts":[{"link":"group-order","account":"Mk5","parent":"Mk5.3857-3867","row":"18","first":3862,"last":3863,"start_ref":"6:39!6","end_ref":"6:39!7","greek":"συμπόσια συμπόσια","english":"in groups"},{"link":"group-order","account":"Lk5","parent":"Lk5.7294-7305","row":"18","first":7302,"last":7302,"start_ref":"9:14!14","end_ref":"9:14!14","greek":"κλισίας","english":"in groups"}]},"hundred":{"title":"Groups of a hundred","note":"Only Mark specifies hundreds. The following fifties have a separate parallel.","parts":[{"link":"hundred","account":"Mk5","parent":"Mk5.3868-3876","row":"20","first":3872,"last":3873,"start_ref":"6:40!5","end_ref":"6:40!6","greek":"κατὰ ἑκατὸν","english":"of a hundred"}]},"fifty":{"title":"Groups of fifty","note":"Mark reports fifties alongside hundreds. Luke instructs groups of about fifty. The approximating word ὡσεί is retained.","parts":[{"link":"fifty","account":"Mk5","parent":"Mk5.3868-3876","row":"20","first":3874,"last":3876,"start_ref":"6:40!7","end_ref":"6:40!9","greek":"καὶ κατὰ πεντήκοντα.","english":"and of fifty."},{"link":"fifty","account":"Lk5","parent":"Lk5.7294-7305","row":"18","first":7303,"last":7305,"start_ref":"9:14!15","end_ref":"9:14!17","greek":"ὡσεὶ ἀνὰ πεντήκοντα.","english":"of about fifty.”"}]},"seating":{"title":"Instruction to seat the people","note":"The six commands share the action. Mark and Luke specify grouping in adjoining phrases.","parts":[{"link":"seating","account":"Mt5","parent":"Mt5.8334-8341","row":"18","first":8334,"last":8338,"start_ref":"14:19!1","end_ref":"14:19!5","greek":"καὶ κελεύσας τοὺς ὄχλους ἀνακλιθῆναι","english":"After telling the crowds to recline"},{"link":"seating","account":"Mk5","parent":"Mk5.3857-3867","row":"18","first":3857,"last":3861,"start_ref":"6:39!1","end_ref":"6:39!5","greek":"καὶ ἐπέταξεν αὐτοῖς ἀνακλῖναι πάντας","english":"He ordered them to have everyone recline"},{"link":"seating","account":"Lk5","parent":"Lk5.7294-7305","row":"18","first":7300,"last":7301,"start_ref":"9:14!12","end_ref":"9:14!13","greek":"Κατακλίνατε αὐτοὺς","english":"“Have them recline"},{"link":"seating","account":"Jn5","parent":"Jn5.3765-3771","row":"18","first":3768,"last":3771,"start_ref":"6:10!4","end_ref":"6:10!7","greek":"Ποιήσατε τοὺς ἀνθρώπους ἀναπεσεῖν.","english":"“Have the people recline.”"},{"link":"seating","account":"Mt4","parent":"Mt4.9166-9173","row":"18","first":9166,"last":9170,"start_ref":"15:35!1","end_ref":"15:35!5","greek":"καὶ παραγγείλας τῷ ὄχλῳ ἀναπεσεῖν","english":"Having directed the crowd to recline"},{"link":"seating","account":"Mk4","parent":"Mk4.4823-4830","row":"18","first":4823,"last":4827,"start_ref":"8:6!1","end_ref":"8:6!5","greek":"καὶ παραγγέλλει τῷ ὄχλῳ ἀναπεσεῖν","english":"He directs the crowd to recline"}]},"grass":{"title":"Grass at the site","note":"Matthew and Mark include grass in the instruction. John gives a separate description and comments on the quantity.","parts":[{"link":"grass","account":"Mt5","parent":"Mt5.8334-8341","row":"18","first":8339,"last":8341,"start_ref":"14:19!6","end_ref":"14:19!8","greek":"ἐπὶ τοῦ χόρτου,","english":"on the grass,"},{"link":"grass","account":"Mk5","parent":"Mk5.3857-3867","row":"18","first":3864,"last":3867,"start_ref":"6:39!8","end_ref":"6:39!11","greek":"ἐπὶ τῷ χλωρῷ χόρτῳ.","english":"on the green grass."},{"link":"grass","account":"Jn5","parent":"Jn5.3772-3778","row":"19","first":3772,"last":3778,"start_ref":"6:10!8","end_ref":"6:10!14","greek":"ἦν δὲ χόρτος πολὺς ἐν τῷ τόπῳ.","english":"There was a lot of grass in the place."}]},"ground":{"title":"On the ground","note":"Both accounts of the four thousand specify the ground in the seating order.","parts":[{"link":"ground","account":"Mt4","parent":"Mt4.9166-9173","row":"18","first":9171,"last":9173,"start_ref":"15:35!6","end_ref":"15:35!8","greek":"ἐπὶ τὴν γῆν","english":"on the ground,"},{"link":"ground","account":"Mk4","parent":"Mk4.4823-4830","row":"18","first":4828,"last":4830,"start_ref":"8:6!6","end_ref":"8:6!8","greek":"ἐπὶ τῆς γῆς·","english":"on the ground."}]},"deserted":{"title":"The place is deserted","note":"Matthew and Mark give the reason before the proposal to dismiss. Luke gives it after the proposal.","parts":[{"link":"deserted","account":"Mt5","parent":"Mt5.8272-8288","row":"9","first":8280,"last":8283,"start_ref":"14:15!9","end_ref":"14:15!12","greek":"Ἔρημός ἐστιν ὁ τόπος","english":"“The place is deserted"},{"link":"deserted","account":"Mk5","parent":"Mk5.3786-3805","row":"9","first":3798,"last":3801,"start_ref":"6:35!13","end_ref":"6:35!16","greek":"Ἔρημός ἐστιν ὁ τόπος,","english":"“The place is deserted"},{"link":"deserted","account":"Lk5","parent":"Lk5.7230-7256","row":"10","first":7251,"last":7256,"start_ref":"9:12!27","end_ref":"9:12!32","greek":"ὅτι ὧδε ἐν ἐρήμῳ τόπῳ ἐσμέν.","english":"because we are in a deserted place here.”"}]},"approach":{"title":"The disciples approach","note":"Matthew and Mark place the approach in the time notice. Luke’s Twelve introduce the proposal itself.","parts":[{"link":"approach","account":"Mt5","parent":"Mt5.8272-8288","row":"9","first":8275,"last":8279,"start_ref":"14:15!4","end_ref":"14:15!8","greek":"προσῆλθον αὐτῷ οἱ μαθηταὶ λέγοντες·","english":"the disciples approached him and said,"},{"link":"approach","account":"Mk5","parent":"Mk5.3786-3805","row":"9","first":3791,"last":3797,"start_ref":"6:35!6","end_ref":"6:35!12","greek":"προσελθόντες αὐτῷ οἱ μαθηταὶ αὐτοῦ ἔλεγον ὅτι","english":"his disciples approached him and said,"},{"link":"approach","account":"Lk5","parent":"Lk5.7230-7256","row":"10","first":7230,"last":7235,"start_ref":"9:12!6","end_ref":"9:12!11","greek":"προσελθόντες δὲ οἱ δώδεκα εἶπαν αὐτῷ·","english":"The Twelve approached and said to him,"}]},"late":{"title":"The late hour","note":"Each narrator locates the exchange late in the day. Luke does so in a separate sentence.","parts":[{"link":"late","account":"Mt5","parent":"Mt5.8272-8288","row":"9","first":8272,"last":8274,"start_ref":"14:15!1","end_ref":"14:15!3","greek":"ὀψίας δὲ γενομένης","english":"When evening came,"},{"link":"late","account":"Mk5","parent":"Mk5.3786-3805","row":"9","first":3786,"last":3790,"start_ref":"6:35!1","end_ref":"6:35!5","greek":"Καὶ ἤδη ὥρας πολλῆς γενομένης","english":"When it was already very late,"},{"link":"late","account":"Lk5","parent":"Lk5.7225-7229","row":"9","first":7225,"last":7229,"start_ref":"9:12!1","end_ref":"9:12!5","greek":"Ἡ δὲ ἡμέρα ἤρξατο κλίνειν·","english":"The day began to draw to a close."}]},"dismiss":{"title":"The proposal to dismiss","note":"The three imperatives ask Jesus to send the people away. The later act of dismissal has a different function.","parts":[{"link":"dismiss","account":"Mt5","parent":"Mt5.8289-8299","row":"10","first":8289,"last":8291,"start_ref":"14:15!18","end_ref":"14:15!20","greek":"ἀπόλυσον τοὺς ὄχλους,","english":"Send the crowds away"},{"link":"dismiss","account":"Mk5","parent":"Mk5.3806-3819","row":"10","first":3806,"last":3807,"start_ref":"6:36!1","end_ref":"6:36!2","greek":"ἀπόλυσον αὐτούς,","english":"Send them away"},{"link":"dismiss","account":"Lk5","parent":"Lk5.7230-7256","row":"10","first":7236,"last":7238,"start_ref":"9:12!12","end_ref":"9:12!14","greek":"Ἀπόλυσον τὸν ὄχλον,","english":"“Send the crowd away"}]},"give":{"title":"You give them food","note":"The shared command is shorter than the full reply in Matthew.","parts":[{"link":"give","account":"Mt5","parent":"Mt5.8300-8312","row":"11","first":8309,"last":8312,"start_ref":"14:16!10","end_ref":"14:16!13","greek":"δότε αὐτοῖς ὑμεῖς φαγεῖν.","english":"You give them something to eat.”"},{"link":"give","account":"Mk5","parent":"Mk5.3820-3828","row":"11","first":3825,"last":3828,"start_ref":"6:37!6","end_ref":"6:37!9","greek":"Δότε αὐτοῖς ὑμεῖς φαγεῖν.","english":"“You give them something to eat.”"},{"link":"give","account":"Lk5","parent":"Lk5.7257-7264","row":"11","first":7261,"last":7264,"start_ref":"9:13!5","end_ref":"9:13!8","greek":"Δότε αὐτοῖς ὑμεῖς φαγεῖν.","english":"“You give them something to eat.”"}]},"buy":{"title":"Buying food for the crowd","note":"Mark and Luke have the disciples consider a purchase. In John, Jesus asks Philip. The amount is linked independently.","parts":[{"link":"buy","account":"Mk5","parent":"Mk5.3829-3840","row":"14","first":3832,"last":3836,"start_ref":"6:37!13","end_ref":"6:37!17","greek":"Ἀπελθόντες ἀγοράσωμεν δηναρίων διακοσίων ἄρτους","english":"“Should we go and buy two hundred denarii worth of bread"},{"link":"buy","account":"Lk5","parent":"Lk5.7265-7288","row":"16","first":7278,"last":7288,"start_ref":"9:13!22","end_ref":"9:13!32","greek":"εἰ μήτι πορευθέντες ἡμεῖς ἀγοράσωμεν εἰς πάντα τὸν λαὸν τοῦτον βρώματα.","english":"unless we go and buy food for all these people.”"},{"link":"buy","account":"Jn5","parent":"Jn5.3702-3710","row":"12","first":3705,"last":3710,"start_ref":"6:5!18","end_ref":"6:5!23","greek":"Πόθεν ἀγοράσωμεν ἄρτους ἵνα φάγωσιν οὗτοι;","english":"“Where are we to buy bread for these people to eat?”"}]},"denarii":{"title":"Two hundred denarii","note":"The amount in Mark’s question recurs in Philip’s estimate. It is part of the longer proposal about buying bread.","parts":[{"link":"denarii","account":"Mk5","parent":"Mk5.3829-3840","row":"14","first":3834,"last":3835,"start_ref":"6:37!15","end_ref":"6:37!16","greek":"δηναρίων διακοσίων","english":"two hundred denarii"},{"link":"denarii","account":"Jn5","parent":"Jn5.3722-3735","row":"14","first":3725,"last":3726,"start_ref":"6:7!4","end_ref":"6:7!5","greek":"Διακοσίων δηναρίων","english":"“Two hundred denarii"}]},"loaves":{"title":"How many loaves?","note":"Mark 6 adds a direction to go and check after the shared question.","parts":[{"link":"loaves","account":"Mk5","parent":"Mk5.3841-3849","row":"15","first":3845,"last":3847,"start_ref":"6:38!5","end_ref":"6:38!7","greek":"Πόσους ἔχετε ἄρτους;","english":"“How many loaves do you have?"},{"link":"loaves","account":"Mt4","parent":"Mt4.9151-9158","row":"15","first":9156,"last":9158,"start_ref":"15:34!6","end_ref":"15:34!8","greek":"Πόσους ἄρτους ἔχετε;","english":"“How many loaves do you have?”"},{"link":"loaves","account":"Mk4","parent":"Mk4.4813-4818","row":"15","first":4816,"last":4818,"start_ref":"8:5!4","end_ref":"8:5!6","greek":"Πόσους ἔχετε ἄρτους;","english":"“How many loaves do you have?”"}]},"check":{"title":"Go and see","note":"Only Mark 6 explicitly directs the disciples to check.","parts":[{"link":"check","account":"Mk5","parent":"Mk5.3841-3849","row":"15","first":3848,"last":3849,"start_ref":"6:38!8","end_ref":"6:38!9","greek":"ὑπάγετε ἴδετε.","english":"Go and see.”"}]},"fish":{"title":"A few small fish","note":"Matthew includes the fish in the initial inventory. Mark introduces them after the distribution of bread. The same two Greek words appear in reverse order.","parts":[{"link":"fish","account":"Mt4","parent":"Mt4.9159-9165","row":"16","first":9164,"last":9165,"start_ref":"15:34!14","end_ref":"15:34!15","greek":"ὀλίγα ἰχθύδια.","english":"a few small fish.”"},{"link":"fish","account":"Mk4","parent":"Mk4.4849-4852","row":"22","first":4851,"last":4852,"start_ref":"8:7!3","end_ref":"8:7!4","greek":"ἰχθύδια ὀλίγα·","english":"a few small fish."}]},"compassion":{"title":"Compassion for the crowd","note":"Matthew 14 and Mark 6 use narration. In both accounts of the four thousand Jesus speaks in the first person.","parts":[{"link":"compassion","account":"Mt5","parent":"Mt5.8258-8271","row":"5","first":8264,"last":8266,"start_ref":"14:14!7","end_ref":"14:14!9","greek":"ἐσπλαγχνίσθη ἐπ’ αὐτοῖς","english":"felt compassion for them"},{"link":"compassion","account":"Mk5","parent":"Mk5.3765-3785","row":"5","first":3771,"last":3773,"start_ref":"6:34!7","end_ref":"6:34!9","greek":"ἐσπλαγχνίσθη ἐπ’ αὐτοὺς","english":"felt compassion for them"},{"link":"compassion","account":"Mt4","parent":"Mt4.9102-9124","row":"6","first":9110,"last":9113,"start_ref":"15:32!9","end_ref":"15:32!12","greek":"Σπλαγχνίζομαι ἐπὶ τὸν ὄχλον,","english":"I feel compassion for the crowd"},{"link":"compassion","account":"Mk4","parent":"Mk4.4746-4778","row":"6","first":4764,"last":4767,"start_ref":"8:2!1","end_ref":"8:2!4","greek":"Σπλαγχνίζομαι ἐπὶ τὸν ὄχλον","english":"I feel compassion for the crowd"}]},"healing":{"title":"Healing those in need","note":"Luke combines healing with teaching. Matthew explicitly describes healing. John’s earlier signs are given as the reason for following.","parts":[{"link":"healing","account":"Mt5","parent":"Mt5.8258-8271","row":"5","first":8268,"last":8271,"start_ref":"14:14!11","end_ref":"14:14!14","greek":"ἐθεράπευσεν τοὺς ἀρρώστους αὐτῶν.","english":"healed their sick."},{"link":"healing","account":"Lk5","parent":"Lk5.7209-7224","row":"5","first":7220,"last":7224,"start_ref":"9:11!18","end_ref":"9:11!22","greek":"τοὺς χρείαν ἔχοντας θεραπείας ἰᾶτο.","english":"healed those in need of treatment."}]},"teaching":{"title":"Teaching the crowd","note":"Mark describes teaching many things. Luke specifies the kingdom of God.","parts":[{"link":"teaching","account":"Mk5","parent":"Mk5.3765-3785","row":"5","first":3781,"last":3785,"start_ref":"6:34!17","end_ref":"6:34!21","greek":"καὶ ἤρξατο διδάσκειν αὐτοὺς πολλά.","english":"He began to teach them many things."},{"link":"teaching","account":"Lk5","parent":"Lk5.7209-7224","row":"5","first":7212,"last":7218,"start_ref":"9:11!10","end_ref":"9:11!16","greek":"ἐλάλει αὐτοῖς περὶ τῆς βασιλείας τοῦ θεοῦ,","english":"spoke to them about the kingdom of God"}]},"heaven":{"title":"Looking up to heaven","note":"The direction of the gaze distinguishes this action from looking up at the approaching crowd.","parts":[{"link":"heaven","account":"Mt5","parent":"Mt5.8342-8366","row":"21","first":8350,"last":8353,"start_ref":"14:19!17","end_ref":"14:19!20","greek":"ἀναβλέψας εἰς τὸν οὐρανὸν","english":"looked up to heaven,"},{"link":"heaven","account":"Mk5","parent":"Mk5.3877-3902","row":"21","first":3886,"last":3889,"start_ref":"6:41!10","end_ref":"6:41!13","greek":"ἀναβλέψας εἰς τὸν οὐρανὸν","english":"looked up to heaven,"},{"link":"heaven","account":"Lk5","parent":"Lk5.7312-7335","row":"21","first":7321,"last":7324,"start_ref":"9:16!10","end_ref":"9:16!13","greek":"ἀναβλέψας εἰς τὸν οὐρανὸν","english":"looked up to heaven,"}]},"thanks":{"title":"Giving thanks","note":"John and the two accounts of the four thousand use forms of εὐχαριστέω.","parts":[{"link":"thanks","account":"Jn5","parent":"Jn5.3787-3797","row":"21","first":3794,"last":3794,"start_ref":"6:11!8","end_ref":"6:11!8","greek":"εὐχαριστήσας","english":"gave thanks"},{"link":"thanks","account":"Mt4","parent":"Mt4.9174-9192","row":"21","first":9182,"last":9182,"start_ref":"15:36!9","end_ref":"15:36!9","greek":"εὐχαριστήσας","english":"gave thanks,"},{"link":"thanks","account":"Mk4","parent":"Mk4.4831-4848","row":"21","first":4836,"last":4836,"start_ref":"8:6!14","end_ref":"8:6!14","greek":"εὐχαριστήσας","english":"gave thanks,"}]},"blessing":{"title":"Blessing before breaking bread","note":"The three accounts of the five thousand use forms of εὐλογέω here. The blessing of the fish in Mark 8 has a different object and position.","parts":[{"link":"blessing","account":"Mt5","parent":"Mt5.8342-8366","row":"21","first":8354,"last":8354,"start_ref":"14:19!21","end_ref":"14:19!21","greek":"εὐλόγησεν","english":"pronounced a blessing,"},{"link":"blessing","account":"Mk5","parent":"Mk5.3877-3902","row":"21","first":3890,"last":3890,"start_ref":"6:41!14","end_ref":"6:41!14","greek":"εὐλόγησεν","english":"pronounced a blessing,"},{"link":"blessing","account":"Lk5","parent":"Lk5.7312-7335","row":"21","first":7325,"last":7326,"start_ref":"9:16!14","end_ref":"9:16!15","greek":"εὐλόγησεν αὐτοὺς","english":"blessed them,"}]},"breaking":{"title":"Breaking the bread","note":"The action is explicit in five accounts. John moves from giving thanks to distribution.","parts":[{"link":"breaking","account":"Mt5","parent":"Mt5.8342-8366","row":"21","first":8356,"last":8356,"start_ref":"14:19!23","end_ref":"14:19!23","greek":"κλάσας","english":"broke the loaves"},{"link":"breaking","account":"Mk5","parent":"Mk5.3877-3902","row":"21","first":3892,"last":3894,"start_ref":"6:41!16","end_ref":"6:41!18","greek":"κατέκλασεν τοὺς ἄρτους","english":"broke the loaves"},{"link":"breaking","account":"Lk5","parent":"Lk5.7312-7335","row":"21","first":7328,"last":7328,"start_ref":"9:16!17","end_ref":"9:16!17","greek":"κατέκλασεν","english":"broke them"},{"link":"breaking","account":"Mt4","parent":"Mt4.9174-9192","row":"21","first":9183,"last":9183,"start_ref":"15:36!10","end_ref":"15:36!10","greek":"ἔκλασεν","english":"broke them"},{"link":"breaking","account":"Mk4","parent":"Mk4.4831-4848","row":"21","first":4837,"last":4837,"start_ref":"8:6!15","end_ref":"8:6!15","greek":"ἔκλασεν","english":"broke them"}]},"exclusion":{"title":"Besides women and children","note":"Both of Matthew’s counts end with this qualification.","parts":[{"link":"exclusion","account":"Mt5","parent":"Mt5.8381-8391","row":"26","first":8388,"last":8391,"start_ref":"14:21!8","end_ref":"14:21!11","greek":"χωρὶς γυναικῶν καὶ παιδίων.","english":"besides women and children."},{"link":"exclusion","account":"Mt4","parent":"Mt4.9207-9216","row":"26","first":9213,"last":9216,"start_ref":"15:38!7","end_ref":"15:38!10","greek":"χωρὶς γυναικῶν καὶ παιδίων.","english":"besides women and children."}]}},"unit":"account"}</script>
 <script>
 'use strict';
-const titles={"1": "Withdrawal or crossing", "2": "The crowd follows", "3": "Ascent and sitting", "4": "Passover approaches", "5": "Seeing or welcoming the crowd", "6": "Three days with Jesus and no food left", "7": "Risk of collapse on the road", "8": "A long journey", "9": "The hour grows late", "10": "Send the crowd away", "11": "Give them food yourselves", "12": "Where can bread be found?", "13": "A test for Philip", "14": "Two hundred denarii", "15": "How many loaves?", "16": "Available provisions", "17": "Bring them here", "18": "Instruction to recline", "19": "Grass at the site", "20": "The crowd reclines", "21": "Bread taken and distributed", "22": "Fish served separately in the telling", "23": "Eating to satisfaction", "24": "Collect the fragments", "25": "Baskets of leftovers", "26": "Number of people", "27": "Dismissal", "28": "The crowd names a prophet", "29": "Withdrawal from kingship"};
-const links={"recline": {"title": "The crowd reclines", "note": "Mark and John describe the people reclining. Luke describes the disciples seating everyone, which reports the execution of the instruction.", "parts": [{"link": "recline", "account": "Mk5", "parent": "Mk5.3868-3876", "row": "20", "first": 3868, "last": 3869, "start_ref": "6:40!1", "end_ref": "6:40!2", "greek": "καὶ ἀνέπεσαν", "english": "They reclined"}, {"link": "recline", "account": "Lk5", "parent": "Lk5.7306-7311", "row": "20", "first": 7306, "last": 7311, "start_ref": "9:15!1", "end_ref": "9:15!6", "greek": "καὶ ἐποίησαν οὕτως καὶ κατέκλιναν ἅπαντας.", "english": "They did so and had everyone recline."}, {"link": "recline", "account": "Jn5", "parent": "Jn5.3779-3782", "row": "20", "first": 3779, "last": 3782, "start_ref": "6:10!15", "end_ref": "6:10!18", "greek": "ἀνέπεσαν οὖν οἱ ἄνδρες", "english": "So the men reclined,"}]}, "clusters": {"title": "Clusters in the report and groups in the instruction", "note": "Mark describes the arrangement after the command. Luke puts the grouping in the command itself.", "parts": [{"link": "clusters", "account": "Mk5", "parent": "Mk5.3868-3876", "row": "20", "first": 3870, "last": 3871, "start_ref": "6:40!3", "end_ref": "6:40!4", "greek": "πρασιαὶ πρασιαὶ", "english": "in clusters"}, {"link": "clusters", "account": "Lk5", "parent": "Lk5.7294-7305", "row": "18", "first": 7302, "last": 7302, "start_ref": "9:14!14", "end_ref": "9:14!14", "greek": "κλισίας", "english": "in groups"}]}, "group-order": {"title": "Groups in the instruction", "note": "Both commands specify grouping. Luke’s κλισίας also has a separate link to the description in Mark 6:40.", "parts": [{"link": "group-order", "account": "Mk5", "parent": "Mk5.3857-3867", "row": "18", "first": 3862, "last": 3863, "start_ref": "6:39!6", "end_ref": "6:39!7", "greek": "συμπόσια συμπόσια", "english": "in groups"}, {"link": "group-order", "account": "Lk5", "parent": "Lk5.7294-7305", "row": "18", "first": 7302, "last": 7302, "start_ref": "9:14!14", "end_ref": "9:14!14", "greek": "κλισίας", "english": "in groups"}]}, "hundred": {"title": "Groups of a hundred", "note": "Only Mark specifies hundreds. The following fifties have a separate parallel.", "parts": [{"link": "hundred", "account": "Mk5", "parent": "Mk5.3868-3876", "row": "20", "first": 3872, "last": 3873, "start_ref": "6:40!5", "end_ref": "6:40!6", "greek": "κατὰ ἑκατὸν", "english": "of a hundred"}]}, "fifty": {"title": "Groups of fifty", "note": "Mark reports fifties alongside hundreds. Luke instructs groups of about fifty. The approximating word ὡσεί is retained.", "parts": [{"link": "fifty", "account": "Mk5", "parent": "Mk5.3868-3876", "row": "20", "first": 3874, "last": 3876, "start_ref": "6:40!7", "end_ref": "6:40!9", "greek": "καὶ κατὰ πεντήκοντα.", "english": "and of fifty."}, {"link": "fifty", "account": "Lk5", "parent": "Lk5.7294-7305", "row": "18", "first": 7303, "last": 7305, "start_ref": "9:14!15", "end_ref": "9:14!17", "greek": "ὡσεὶ ἀνὰ πεντήκοντα.", "english": "of about fifty.”"}]}, "seating": {"title": "Instruction to seat the people", "note": "The six commands share the action. Mark and Luke specify grouping in adjoining phrases.", "parts": [{"link": "seating", "account": "Mt5", "parent": "Mt5.8334-8341", "row": "18", "first": 8334, "last": 8338, "start_ref": "14:19!1", "end_ref": "14:19!5", "greek": "καὶ κελεύσας τοὺς ὄχλους ἀνακλιθῆναι", "english": "After telling the crowds to recline"}, {"link": "seating", "account": "Mk5", "parent": "Mk5.3857-3867", "row": "18", "first": 3857, "last": 3861, "start_ref": "6:39!1", "end_ref": "6:39!5", "greek": "καὶ ἐπέταξεν αὐτοῖς ἀνακλῖναι πάντας", "english": "He ordered them to have everyone recline"}, {"link": "seating", "account": "Lk5", "parent": "Lk5.7294-7305", "row": "18", "first": 7300, "last": 7301, "start_ref": "9:14!12", "end_ref": "9:14!13", "greek": "Κατακλίνατε αὐτοὺς", "english": "“Have them recline"}, {"link": "seating", "account": "Jn5", "parent": "Jn5.3765-3771", "row": "18", "first": 3768, "last": 3771, "start_ref": "6:10!4", "end_ref": "6:10!7", "greek": "Ποιήσατε τοὺς ἀνθρώπους ἀναπεσεῖν.", "english": "“Have the people recline.”"}, {"link": "seating", "account": "Mt4", "parent": "Mt4.9166-9173", "row": "18", "first": 9166, "last": 9170, "start_ref": "15:35!1", "end_ref": "15:35!5", "greek": "καὶ παραγγείλας τῷ ὄχλῳ ἀναπεσεῖν", "english": "Having directed the crowd to recline"}, {"link": "seating", "account": "Mk4", "parent": "Mk4.4823-4830", "row": "18", "first": 4823, "last": 4827, "start_ref": "8:6!1", "end_ref": "8:6!5", "greek": "καὶ παραγγέλλει τῷ ὄχλῳ ἀναπεσεῖν", "english": "He directs the crowd to recline"}]}, "grass": {"title": "Grass at the site", "note": "Matthew and Mark include grass in the instruction. John gives a separate description and comments on the quantity.", "parts": [{"link": "grass", "account": "Mt5", "parent": "Mt5.8334-8341", "row": "18", "first": 8339, "last": 8341, "start_ref": "14:19!6", "end_ref": "14:19!8", "greek": "ἐπὶ τοῦ χόρτου,", "english": "on the grass,"}, {"link": "grass", "account": "Mk5", "parent": "Mk5.3857-3867", "row": "18", "first": 3864, "last": 3867, "start_ref": "6:39!8", "end_ref": "6:39!11", "greek": "ἐπὶ τῷ χλωρῷ χόρτῳ.", "english": "on the green grass."}, {"link": "grass", "account": "Jn5", "parent": "Jn5.3772-3778", "row": "19", "first": 3772, "last": 3778, "start_ref": "6:10!8", "end_ref": "6:10!14", "greek": "ἦν δὲ χόρτος πολὺς ἐν τῷ τόπῳ.", "english": "There was a lot of grass in the place."}]}, "ground": {"title": "On the ground", "note": "Both accounts of the four thousand specify the ground in the seating order.", "parts": [{"link": "ground", "account": "Mt4", "parent": "Mt4.9166-9173", "row": "18", "first": 9171, "last": 9173, "start_ref": "15:35!6", "end_ref": "15:35!8", "greek": "ἐπὶ τὴν γῆν", "english": "on the ground,"}, {"link": "ground", "account": "Mk4", "parent": "Mk4.4823-4830", "row": "18", "first": 4828, "last": 4830, "start_ref": "8:6!6", "end_ref": "8:6!8", "greek": "ἐπὶ τῆς γῆς·", "english": "on the ground."}]}, "deserted": {"title": "The place is deserted", "note": "Matthew and Mark give the reason before the proposal to dismiss. Luke gives it after the proposal.", "parts": [{"link": "deserted", "account": "Mt5", "parent": "Mt5.8272-8288", "row": "9", "first": 8280, "last": 8283, "start_ref": "14:15!9", "end_ref": "14:15!12", "greek": "Ἔρημός ἐστιν ὁ τόπος", "english": "“The place is deserted"}, {"link": "deserted", "account": "Mk5", "parent": "Mk5.3786-3805", "row": "9", "first": 3798, "last": 3801, "start_ref": "6:35!13", "end_ref": "6:35!16", "greek": "Ἔρημός ἐστιν ὁ τόπος,", "english": "“The place is deserted"}, {"link": "deserted", "account": "Lk5", "parent": "Lk5.7230-7256", "row": "10", "first": 7251, "last": 7256, "start_ref": "9:12!27", "end_ref": "9:12!32", "greek": "ὅτι ὧδε ἐν ἐρήμῳ τόπῳ ἐσμέν.", "english": "because we are in a deserted place here.”"}]}, "approach": {"title": "The disciples approach", "note": "Matthew and Mark place the approach in the time notice. Luke’s Twelve introduce the proposal itself.", "parts": [{"link": "approach", "account": "Mt5", "parent": "Mt5.8272-8288", "row": "9", "first": 8275, "last": 8279, "start_ref": "14:15!4", "end_ref": "14:15!8", "greek": "προσῆλθον αὐτῷ οἱ μαθηταὶ λέγοντες·", "english": "the disciples approached him and said,"}, {"link": "approach", "account": "Mk5", "parent": "Mk5.3786-3805", "row": "9", "first": 3791, "last": 3797, "start_ref": "6:35!6", "end_ref": "6:35!12", "greek": "προσελθόντες αὐτῷ οἱ μαθηταὶ αὐτοῦ ἔλεγον ὅτι", "english": "his disciples approached him and said,"}, {"link": "approach", "account": "Lk5", "parent": "Lk5.7230-7256", "row": "10", "first": 7230, "last": 7235, "start_ref": "9:12!6", "end_ref": "9:12!11", "greek": "προσελθόντες δὲ οἱ δώδεκα εἶπαν αὐτῷ·", "english": "The Twelve approached and said to him,"}]}, "late": {"title": "The late hour", "note": "Each narrator locates the exchange late in the day. Luke does so in a separate sentence.", "parts": [{"link": "late", "account": "Mt5", "parent": "Mt5.8272-8288", "row": "9", "first": 8272, "last": 8274, "start_ref": "14:15!1", "end_ref": "14:15!3", "greek": "ὀψίας δὲ γενομένης", "english": "When evening came,"}, {"link": "late", "account": "Mk5", "parent": "Mk5.3786-3805", "row": "9", "first": 3786, "last": 3790, "start_ref": "6:35!1", "end_ref": "6:35!5", "greek": "Καὶ ἤδη ὥρας πολλῆς γενομένης", "english": "When it was already very late,"}, {"link": "late", "account": "Lk5", "parent": "Lk5.7225-7229", "row": "9", "first": 7225, "last": 7229, "start_ref": "9:12!1", "end_ref": "9:12!5", "greek": "Ἡ δὲ ἡμέρα ἤρξατο κλίνειν·", "english": "The day began to draw to a close."}]}, "dismiss": {"title": "The proposal to dismiss", "note": "The three imperatives ask Jesus to send the people away. The later act of dismissal has a different function.", "parts": [{"link": "dismiss", "account": "Mt5", "parent": "Mt5.8289-8299", "row": "10", "first": 8289, "last": 8291, "start_ref": "14:15!18", "end_ref": "14:15!20", "greek": "ἀπόλυσον τοὺς ὄχλους,", "english": "Send the crowds away"}, {"link": "dismiss", "account": "Mk5", "parent": "Mk5.3806-3819", "row": "10", "first": 3806, "last": 3807, "start_ref": "6:36!1", "end_ref": "6:36!2", "greek": "ἀπόλυσον αὐτούς,", "english": "Send them away"}, {"link": "dismiss", "account": "Lk5", "parent": "Lk5.7230-7256", "row": "10", "first": 7236, "last": 7238, "start_ref": "9:12!12", "end_ref": "9:12!14", "greek": "Ἀπόλυσον τὸν ὄχλον,", "english": "“Send the crowd away"}]}, "give": {"title": "You give them food", "note": "The shared command is shorter than the full reply in Matthew.", "parts": [{"link": "give", "account": "Mt5", "parent": "Mt5.8300-8312", "row": "11", "first": 8309, "last": 8312, "start_ref": "14:16!10", "end_ref": "14:16!13", "greek": "δότε αὐτοῖς ὑμεῖς φαγεῖν.", "english": "You give them something to eat.”"}, {"link": "give", "account": "Mk5", "parent": "Mk5.3820-3828", "row": "11", "first": 3825, "last": 3828, "start_ref": "6:37!6", "end_ref": "6:37!9", "greek": "Δότε αὐτοῖς ὑμεῖς φαγεῖν.", "english": "“You give them something to eat.”"}, {"link": "give", "account": "Lk5", "parent": "Lk5.7257-7264", "row": "11", "first": 7261, "last": 7264, "start_ref": "9:13!5", "end_ref": "9:13!8", "greek": "Δότε αὐτοῖς ὑμεῖς φαγεῖν.", "english": "“You give them something to eat.”"}]}, "buy": {"title": "Buying food for the crowd", "note": "Mark and Luke have the disciples consider a purchase. In John, Jesus asks Philip. The amount is linked independently.", "parts": [{"link": "buy", "account": "Mk5", "parent": "Mk5.3829-3840", "row": "14", "first": 3832, "last": 3836, "start_ref": "6:37!13", "end_ref": "6:37!17", "greek": "Ἀπελθόντες ἀγοράσωμεν δηναρίων διακοσίων ἄρτους", "english": "“Should we go and buy two hundred denarii worth of bread"}, {"link": "buy", "account": "Lk5", "parent": "Lk5.7265-7288", "row": "16", "first": 7278, "last": 7288, "start_ref": "9:13!22", "end_ref": "9:13!32", "greek": "εἰ μήτι πορευθέντες ἡμεῖς ἀγοράσωμεν εἰς πάντα τὸν λαὸν τοῦτον βρώματα.", "english": "unless we go and buy food for all these people.”"}, {"link": "buy", "account": "Jn5", "parent": "Jn5.3702-3710", "row": "12", "first": 3705, "last": 3710, "start_ref": "6:5!18", "end_ref": "6:5!23", "greek": "Πόθεν ἀγοράσωμεν ἄρτους ἵνα φάγωσιν οὗτοι;", "english": "“Where are we to buy bread for these people to eat?”"}]}, "denarii": {"title": "Two hundred denarii", "note": "The amount in Mark’s question recurs in Philip’s estimate. It is part of the longer proposal about buying bread.", "parts": [{"link": "denarii", "account": "Mk5", "parent": "Mk5.3829-3840", "row": "14", "first": 3834, "last": 3835, "start_ref": "6:37!15", "end_ref": "6:37!16", "greek": "δηναρίων διακοσίων", "english": "two hundred denarii"}, {"link": "denarii", "account": "Jn5", "parent": "Jn5.3722-3735", "row": "14", "first": 3725, "last": 3726, "start_ref": "6:7!4", "end_ref": "6:7!5", "greek": "Διακοσίων δηναρίων", "english": "“Two hundred denarii"}]}, "loaves": {"title": "How many loaves?", "note": "Mark 6 adds a direction to go and check after the shared question.", "parts": [{"link": "loaves", "account": "Mk5", "parent": "Mk5.3841-3849", "row": "15", "first": 3845, "last": 3847, "start_ref": "6:38!5", "end_ref": "6:38!7", "greek": "Πόσους ἔχετε ἄρτους;", "english": "“How many loaves do you have?"}, {"link": "loaves", "account": "Mt4", "parent": "Mt4.9151-9158", "row": "15", "first": 9156, "last": 9158, "start_ref": "15:34!6", "end_ref": "15:34!8", "greek": "Πόσους ἄρτους ἔχετε;", "english": "“How many loaves do you have?”"}, {"link": "loaves", "account": "Mk4", "parent": "Mk4.4813-4818", "row": "15", "first": 4816, "last": 4818, "start_ref": "8:5!4", "end_ref": "8:5!6", "greek": "Πόσους ἔχετε ἄρτους;", "english": "“How many loaves do you have?”"}]}, "check": {"title": "Go and see", "note": "Only Mark 6 explicitly directs the disciples to check.", "parts": [{"link": "check", "account": "Mk5", "parent": "Mk5.3841-3849", "row": "15", "first": 3848, "last": 3849, "start_ref": "6:38!8", "end_ref": "6:38!9", "greek": "ὑπάγετε ἴδετε.", "english": "Go and see.”"}]}, "fish": {"title": "A few small fish", "note": "Matthew includes the fish in the initial inventory. Mark introduces them after the distribution of bread. The same two Greek words appear in reverse order.", "parts": [{"link": "fish", "account": "Mt4", "parent": "Mt4.9159-9165", "row": "16", "first": 9164, "last": 9165, "start_ref": "15:34!14", "end_ref": "15:34!15", "greek": "ὀλίγα ἰχθύδια.", "english": "a few small fish.”"}, {"link": "fish", "account": "Mk4", "parent": "Mk4.4849-4852", "row": "22", "first": 4851, "last": 4852, "start_ref": "8:7!3", "end_ref": "8:7!4", "greek": "ἰχθύδια ὀλίγα·", "english": "a few small fish."}]}, "compassion": {"title": "Compassion for the crowd", "note": "Matthew 14 and Mark 6 use narration. In both accounts of the four thousand Jesus speaks in the first person.", "parts": [{"link": "compassion", "account": "Mt5", "parent": "Mt5.8258-8271", "row": "5", "first": 8264, "last": 8266, "start_ref": "14:14!7", "end_ref": "14:14!9", "greek": "ἐσπλαγχνίσθη ἐπ’ αὐτοῖς", "english": "felt compassion for them"}, {"link": "compassion", "account": "Mk5", "parent": "Mk5.3765-3785", "row": "5", "first": 3771, "last": 3773, "start_ref": "6:34!7", "end_ref": "6:34!9", "greek": "ἐσπλαγχνίσθη ἐπ’ αὐτοὺς", "english": "felt compassion for them"}, {"link": "compassion", "account": "Mt4", "parent": "Mt4.9102-9124", "row": "6", "first": 9110, "last": 9113, "start_ref": "15:32!9", "end_ref": "15:32!12", "greek": "Σπλαγχνίζομαι ἐπὶ τὸν ὄχλον,", "english": "I feel compassion for the crowd"}, {"link": "compassion", "account": "Mk4", "parent": "Mk4.4746-4778", "row": "6", "first": 4764, "last": 4767, "start_ref": "8:2!1", "end_ref": "8:2!4", "greek": "Σπλαγχνίζομαι ἐπὶ τὸν ὄχλον", "english": "I feel compassion for the crowd"}]}, "healing": {"title": "Healing those in need", "note": "Luke combines healing with teaching. Matthew explicitly describes healing. John’s earlier signs are given as the reason for following.", "parts": [{"link": "healing", "account": "Mt5", "parent": "Mt5.8258-8271", "row": "5", "first": 8268, "last": 8271, "start_ref": "14:14!11", "end_ref": "14:14!14", "greek": "ἐθεράπευσεν τοὺς ἀρρώστους αὐτῶν.", "english": "healed their sick."}, {"link": "healing", "account": "Lk5", "parent": "Lk5.7209-7224", "row": "5", "first": 7220, "last": 7224, "start_ref": "9:11!18", "end_ref": "9:11!22", "greek": "τοὺς χρείαν ἔχοντας θεραπείας ἰᾶτο.", "english": "healed those in need of treatment."}]}, "teaching": {"title": "Teaching the crowd", "note": "Mark describes teaching many things. Luke specifies the kingdom of God.", "parts": [{"link": "teaching", "account": "Mk5", "parent": "Mk5.3765-3785", "row": "5", "first": 3781, "last": 3785, "start_ref": "6:34!17", "end_ref": "6:34!21", "greek": "καὶ ἤρξατο διδάσκειν αὐτοὺς πολλά.", "english": "He began to teach them many things."}, {"link": "teaching", "account": "Lk5", "parent": "Lk5.7209-7224", "row": "5", "first": 7212, "last": 7218, "start_ref": "9:11!10", "end_ref": "9:11!16", "greek": "ἐλάλει αὐτοῖς περὶ τῆς βασιλείας τοῦ θεοῦ,", "english": "spoke to them about the kingdom of God"}]}, "heaven": {"title": "Looking up to heaven", "note": "The direction of the gaze distinguishes this action from looking up at the approaching crowd.", "parts": [{"link": "heaven", "account": "Mt5", "parent": "Mt5.8342-8366", "row": "21", "first": 8350, "last": 8353, "start_ref": "14:19!17", "end_ref": "14:19!20", "greek": "ἀναβλέψας εἰς τὸν οὐρανὸν", "english": "looked up to heaven,"}, {"link": "heaven", "account": "Mk5", "parent": "Mk5.3877-3902", "row": "21", "first": 3886, "last": 3889, "start_ref": "6:41!10", "end_ref": "6:41!13", "greek": "ἀναβλέψας εἰς τὸν οὐρανὸν", "english": "looked up to heaven,"}, {"link": "heaven", "account": "Lk5", "parent": "Lk5.7312-7335", "row": "21", "first": 7321, "last": 7324, "start_ref": "9:16!10", "end_ref": "9:16!13", "greek": "ἀναβλέψας εἰς τὸν οὐρανὸν", "english": "looked up to heaven,"}]}, "thanks": {"title": "Giving thanks", "note": "John and the two accounts of the four thousand use forms of εὐχαριστέω.", "parts": [{"link": "thanks", "account": "Jn5", "parent": "Jn5.3787-3797", "row": "21", "first": 3794, "last": 3794, "start_ref": "6:11!8", "end_ref": "6:11!8", "greek": "εὐχαριστήσας", "english": "gave thanks"}, {"link": "thanks", "account": "Mt4", "parent": "Mt4.9174-9192", "row": "21", "first": 9182, "last": 9182, "start_ref": "15:36!9", "end_ref": "15:36!9", "greek": "εὐχαριστήσας", "english": "gave thanks,"}, {"link": "thanks", "account": "Mk4", "parent": "Mk4.4831-4848", "row": "21", "first": 4836, "last": 4836, "start_ref": "8:6!14", "end_ref": "8:6!14", "greek": "εὐχαριστήσας", "english": "gave thanks,"}]}, "blessing": {"title": "Blessing before breaking bread", "note": "The three accounts of the five thousand use forms of εὐλογέω here. The blessing of the fish in Mark 8 has a different object and position.", "parts": [{"link": "blessing", "account": "Mt5", "parent": "Mt5.8342-8366", "row": "21", "first": 8354, "last": 8354, "start_ref": "14:19!21", "end_ref": "14:19!21", "greek": "εὐλόγησεν", "english": "pronounced a blessing,"}, {"link": "blessing", "account": "Mk5", "parent": "Mk5.3877-3902", "row": "21", "first": 3890, "last": 3890, "start_ref": "6:41!14", "end_ref": "6:41!14", "greek": "εὐλόγησεν", "english": "pronounced a blessing,"}, {"link": "blessing", "account": "Lk5", "parent": "Lk5.7312-7335", "row": "21", "first": 7325, "last": 7326, "start_ref": "9:16!14", "end_ref": "9:16!15", "greek": "εὐλόγησεν αὐτοὺς", "english": "blessed them,"}]}, "breaking": {"title": "Breaking the bread", "note": "The action is explicit in five accounts. John moves from giving thanks to distribution.", "parts": [{"link": "breaking", "account": "Mt5", "parent": "Mt5.8342-8366", "row": "21", "first": 8356, "last": 8356, "start_ref": "14:19!23", "end_ref": "14:19!23", "greek": "κλάσας", "english": "broke the loaves"}, {"link": "breaking", "account": "Mk5", "parent": "Mk5.3877-3902", "row": "21", "first": 3892, "last": 3894, "start_ref": "6:41!16", "end_ref": "6:41!18", "greek": "κατέκλασεν τοὺς ἄρτους", "english": "broke the loaves"}, {"link": "breaking", "account": "Lk5", "parent": "Lk5.7312-7335", "row": "21", "first": 7328, "last": 7328, "start_ref": "9:16!17", "end_ref": "9:16!17", "greek": "κατέκλασεν", "english": "broke them"}, {"link": "breaking", "account": "Mt4", "parent": "Mt4.9174-9192", "row": "21", "first": 9183, "last": 9183, "start_ref": "15:36!10", "end_ref": "15:36!10", "greek": "ἔκλασεν", "english": "broke them"}, {"link": "breaking", "account": "Mk4", "parent": "Mk4.4831-4848", "row": "21", "first": 4837, "last": 4837, "start_ref": "8:6!15", "end_ref": "8:6!15", "greek": "ἔκλασεν", "english": "broke them"}]}, "exclusion": {"title": "Besides women and children", "note": "Both of Matthew’s counts end with this qualification.", "parts": [{"link": "exclusion", "account": "Mt5", "parent": "Mt5.8381-8391", "row": "26", "first": 8388, "last": 8391, "start_ref": "14:21!8", "end_ref": "14:21!11", "greek": "χωρὶς γυναικῶν καὶ παιδίων.", "english": "besides women and children."}, {"link": "exclusion", "account": "Mt4", "parent": "Mt4.9207-9216", "row": "26", "first": 9213, "last": 9216, "start_ref": "15:38!7", "end_ref": "15:38!10", "greek": "χωρὶς γυναικῶν καὶ παιδίων.", "english": "besides women and children."}]}};
-const $=id=>document.getElementById(id);
-const reader=$('reader'),units=[...reader.querySelectorAll('.unit')],columns=[...reader.querySelectorAll('article')];
-const groups=new Map();
-for(const el of units){
- const id=el.dataset.row;
- if(!groups.has(id))groups.set(id,[]);
- groups.get(id).push(el);
+const $ = (id) => document.getElementById(id);
+const D = JSON.parse($('study-data').textContent);
+const layers = D.layers && { verbal: D.links, ...D.layers };
+let links = D.links;
+</script>
+<script>
+const reader = $('reader'),
+  units = [...reader.querySelectorAll('.unit')],
+  columns = [...reader.querySelectorAll('article')];
+const groups = new Map();
+for (const el of units) {
+  const id = el.dataset.row;
+  if (!groups.has(id)) groups.set(id, []);
+  groups.get(id).push(el);
 }
-const bits=[...reader.querySelectorAll('.bit')];
-const ids=el=>el?.dataset.links?.split(' ')||[];
-const hostUnit=el=>el?.closest('.unit');
-const visible=el=>el.closest('[lang]').lang===document.body.dataset.lang;
-for(const [key,item] of Object.entries(links))$('explore').add(new Option(item.title,key));
-let pinned=null,active=null,timer,selectedLink='';
-function related(source){
- const chosen=selectedLink?[selectedLink]:ids(source);
- if(!chosen.length)return groups.get(source?.dataset.row)||[];
- return bits.filter(el=>visible(el)&&ids(el).some(id=>chosen.includes(id)));
+const bits = [...reader.querySelectorAll('.bit')];
+const ids = (el) => el?.dataset.links?.split(' ') || [];
+const hostUnit = (el) => el?.closest('.unit');
+const visible = (el) =>
+  el.classList.contains('unit') ||
+  (el.closest('[lang]').lang === 'en') === (document.body.dataset.lang === 'en');
+const targets = layers ? [...reader.querySelectorAll('.unit,.bit')] : bits;
+if (!layers)
+  for (const [key, item] of Object.entries(links)) $('explore').add(new Option(item.title, key));
+let pinned = null,
+  active = null,
+  timer,
+  selectedLink = '';
+function related(source, chosen) {
+  if (!chosen.length) {
+    if (layers) return source && activeLayers.length ? [hostUnit(source)] : [];
+    return groups.get(source?.dataset.row) || [];
+  }
+  return targets.filter((el) => visible(el) && ids(el).some((id) => chosen.includes(id)));
 }
-function reveal(source,includeSource=false){
- const byColumn=new Map();
- for(const el of related(source)){
-  const panel=el.closest('.text');
-  if(!includeSource&&panel===source.closest('.text'))continue;
-  if(!byColumn.has(panel))byColumn.set(panel,[]);
-  byColumn.get(panel).push(el);
- }
- for(const [panel,parts] of byColumn){
-  const frame=panel.getBoundingClientRect();
-  const top=parts[0].getBoundingClientRect().top-frame.top;
-  const bottom=parts[parts.length-1].getBoundingClientRect().bottom-frame.top;
-  if(top>=3&&bottom<=panel.clientHeight-3)continue;
-  const space=panel.clientHeight-(bottom-top);
-  panel.scrollTop+=top-Math.max(10,space*.4);
- }
+function reveal(source, includeSource = false) {
+  const byColumn = new Map();
+  for (const el of reader.querySelectorAll('.match')) {
+    const panel = el.closest('.text');
+    if (!includeSource && panel === source.closest('.text')) continue;
+    if (!byColumn.has(panel)) byColumn.set(panel, []);
+    byColumn.get(panel).push(el);
+  }
+  for (const [panel, parts] of byColumn) {
+    const frame = panel.getBoundingClientRect();
+    const top = parts[0].getBoundingClientRect().top - frame.top;
+    const bottom = Math.max(...parts.map((el) => el.getBoundingClientRect().bottom)) - frame.top;
+    if (top >= 3 && bottom <= panel.clientHeight - 3) continue;
+    const space = panel.clientHeight - (bottom - top);
+    panel.scrollTop += top - Math.max(10, space * 0.4);
+  }
 }
-function paint(source){
- clearTimeout(timer);
- active=source;
- const row=hostUnit(source)?.dataset.row,group=related(source);
- const keys=selectedLink?[selectedLink]:ids(source);
- const matches=new Set(group.map(el=>el.closest('article')));
- for(const el of [...units,...bits]){
-  el.classList.toggle('match',group.includes(el));
-  el.classList.toggle('from',group.includes(el)&&hostUnit(el)===hostUnit(source));
-  if(el.dataset.key)el.setAttribute('aria-pressed',String(el===hostUnit(pinned)));
- }
- for(const col of columns){
-  col.classList.toggle('linked',matches.has(col));
-  col.classList.toggle('origin',source?.closest('article')===col);
- }
- $('release').disabled=!pinned;
- $('mode').textContent=pinned?'Pinned':keys.length?'Phrase':source?'Row':'Reading';
- $('title').textContent=keys.length?keys.map(k=>links[k].title).join(' · '):source?String(row).padStart(2,'0')+'  ·  '+titles[row]:'Hover to highlight parallels. Click or tap to pin.';
- $('reason').textContent=keys.length&&pinned?keys.map(k=>links[k].note).join(' '):!source&&$('phrases').checked?'Dotted underlines mark phrases with their own links.':'';
- $('explore').value=selectedLink;
- $('count').textContent=!source?'':matches.size===1?' · This account only':' · '+matches.size+' of 6 accounts';
- if(source&&$('follow').checked){
-  if(pinned)reveal(source);
-  else timer=setTimeout(()=>reveal(source),240);
- }
+function paint(source) {
+  clearTimeout(timer);
+  active = source;
+  const row = hostUnit(source)?.dataset.row,
+    keys = layers ? comparisonKeys(source) : selectedLink ? [selectedLink] : ids(source),
+    group = related(source, keys);
+  const matches = new Set(group.map((el) => el.closest('article')));
+  for (const el of [...units, ...bits]) {
+    el.classList.toggle('match', group.includes(el));
+    el.classList.toggle('from', group.includes(el) && hostUnit(el) === hostUnit(source));
+    if (layers && (group.includes(el) || el.hasAttribute('data-hit'))) {
+      markLayers(el, group.includes(el) ? localKeys(el).filter((k) => keys.includes(k)) : []);
+    }
+    if (el.dataset.key) el.setAttribute('aria-pressed', String(el === hostUnit(pinned)));
+  }
+  for (const col of columns) {
+    col.classList.toggle('linked', matches.has(col));
+    col.classList.toggle('origin', source?.closest('article') === col);
+  }
+  $('release').disabled = !pinned;
+  if (layers) describe(source, keys);
+  else {
+    $('mode').textContent = pinned ? 'Pinned' : keys.length ? 'Phrase' : source ? 'Row' : 'Reading';
+    $('title').textContent = keys.length
+      ? keys.map((k) => links[k].title).join(' · ')
+      : source
+        ? String(row).padStart(2, '0') + '  ·  ' + D.titles[row]
+        : 'Hover to highlight parallels. Click or tap to pin.';
+    $('reason').textContent =
+      keys.length && pinned
+        ? keys.map((k) => links[k].note).join(' ')
+        : !source && $('phrases').checked
+          ? 'Dotted underlines mark phrases with their own links.'
+          : '';
+    $('explore').value = selectedLink;
+  }
+  $('count').textContent =
+    !source || !matches.size
+      ? ''
+      : matches.size === 1
+        ? ' · This ' + D.unit + ' only'
+        : ' · ' + matches.size + ' of ' + columns.length + ' ' + D.unit + 's';
+  if (source && $('follow').checked) {
+    if (pinned) reveal(source);
+    else timer = setTimeout(() => reveal(source), 240);
+  }
 }
-function clear(){selectedLink='';pinned=null;paint(null)}
-function pin(el){
- if(el===pinned){clear();return}
- selectedLink='';
- pinned=el;paint(el);
+function clear() {
+  selectedLink = '';
+  pinned = null;
+  paint(null);
 }
-function target(e){return e.target.closest($('phrases').checked?'.bit,.unit':'.unit')}
-reader.addEventListener('pointerover',e=>{
- if(pinned||e.pointerType==='touch')return;
- const node=target(e);
- if(node&&active!==node)paint(node);
+function pin(el) {
+  if (el === pinned || (layers && !activeLayers.includes('verbal') && el === hostUnit(pinned))) {
+    clear();
+    return;
+  }
+  selectedLink = '';
+  pinned = el;
+  paint(el);
+}
+function target(e) {
+  if (layers && !activeLayers.length) return null;
+  return e.target.closest(
+    (layers ? activeLayers.includes('verbal') : $('phrases').checked) ? '.bit,.unit' : '.unit',
+  );
+}
+reader.addEventListener('pointerover', (e) => {
+  if (pinned || e.pointerType === 'touch') return;
+  const node = target(e);
+  if (node && active !== node) paint(node);
 });
-reader.addEventListener('pointerout',e=>{
- if(pinned||e.pointerType==='touch')return;
- const from=target(e),to=e.relatedTarget?.closest?.('.unit');
- if(from===active&&from&&!to)paint(null);
+reader.addEventListener('pointerout', (e) => {
+  if (pinned || e.pointerType === 'touch') return;
+  const from = target(e),
+    to = e.relatedTarget?.closest?.('.unit');
+  if (from === active && from && !to) paint(null);
 });
-reader.addEventListener('click',e=>{
- const el=target(e);
- if(!el||!window.getSelection().isCollapsed)return;
- pin(el);
+reader.addEventListener('click', (e) => {
+  const el = target(e);
+  if (!el || !window.getSelection().isCollapsed) return;
+  pin(el);
 });
-reader.addEventListener('focusin',e=>{
- const el=target(e);
- if(!pinned&&el&&el.matches(':focus-visible'))paint(el);
+reader.addEventListener('focusin', (e) => {
+  const el = target(e);
+  if (!pinned && el && el.matches(':focus-visible')) paint(el);
 });
-reader.addEventListener('focusout',e=>{
- if(!pinned&&target(e)===active)paint(null);
+reader.addEventListener('focusout', (e) => {
+  if (!pinned && target(e) === active) paint(null);
 });
-reader.addEventListener('keydown',e=>{
- const el=target(e);
- if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(!e.repeat)pin(el)}
+reader.addEventListener('keydown', (e) => {
+  const el = target(e);
+  if (el && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    if (!e.repeat) pin(el);
+  }
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('guide').open)clear()});
-$('release').onclick=clear;
-$('reset').onclick=()=>{
- clear();
- for(const col of columns)col.querySelector('.text').scrollTop=0;
- reader.scrollLeft=0;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !$('guide').open) clear();
+});
+$('release').onclick = clear;
+$('reset').onclick = () => {
+  clear();
+  for (const col of columns) col.querySelector('.text').scrollTop = 0;
+  reader.scrollLeft = 0;
 };
-function reflow(){
- if(!pinned)return;
- if(ids(pinned).length&&!visible(pinned)){
-  const key=pinned.dataset.links;
-  pinned=bits.find(el=>visible(el)&&hostUnit(el)===hostUnit(pinned)&&el.dataset.links===key);
- }
- paint(pinned);if(pinned)reveal(pinned,true);
+function reflow() {
+  if (!pinned) return;
+  if (ids(pinned).length && !visible(pinned)) {
+    const key = pinned.dataset.links;
+    const peers = bits.filter(
+      (el) => hostUnit(el) === hostUnit(pinned) && el.dataset.links === key,
+    );
+    const index = peers.filter((el) => !visible(el)).indexOf(pinned);
+    const candidates = peers.filter(visible);
+    pinned = candidates[index] || candidates[0] || hostUnit(pinned);
+  }
+  paint(pinned);
+  if (pinned) reveal(pinned, true);
 }
-const views=['grc','interlinear','en'];
-function setView(view){
- // Keep the first visible text in each independently scrolled column in view.
- const lang=view==='en'?'en':'grc';
- const positions=columns.map(col=>{
-  const panel=col.querySelector('.text');
-  if(!panel.scrollTop)return null;
-  const top=panel.getBoundingClientRect().top;
-  const selector=lang==='grc'&&document.body.dataset.lang==='grc'?'ruby':'.unit';
-  const first=[...panel.querySelectorAll(selector)].find(el=>el.getBoundingClientRect().bottom>top);
-  return first && {panel,first};
- });
- document.body.dataset.lang=lang;
- document.body.classList.toggle('interlinear',view==='interlinear');
- for(const choice of views)$(choice).setAttribute('aria-pressed',String(choice===view));
- for(const pos of positions)if(pos){
-  const {panel,first}=pos;
-  panel.scrollTop+=first.getBoundingClientRect().top-panel.getBoundingClientRect().top-4;
- }
- reflow();
+const views = ['grc', 'interlinear', 'en'];
+function setView(view) {
+  // Keep the first visible text in each independently scrolled column in view.
+  const lang = view === 'en' ? 'en' : 'grc';
+  const positions = columns.map((col) => {
+    const panel = col.querySelector('.text');
+    if (!panel.scrollTop) return null;
+    const top = panel.getBoundingClientRect().top;
+    const selector = lang === 'grc' && document.body.dataset.lang === 'grc' ? 'ruby' : '.unit';
+    const first = [...panel.querySelectorAll(selector)].find(
+      (el) => el.getBoundingClientRect().bottom > top,
+    );
+    return first && { panel, first };
+  });
+  document.body.dataset.lang = lang;
+  document.body.classList.toggle('interlinear', view === 'interlinear');
+  for (const choice of views) $(choice).setAttribute('aria-pressed', String(choice === view));
+  for (const pos of positions)
+    if (pos) {
+      const { panel, first } = pos;
+      panel.scrollTop += first.getBoundingClientRect().top - panel.getBoundingClientRect().top - 4;
+    }
+  reflow();
 }
-for(const view of views)$(view).onclick=()=>{
- if($(view).getAttribute('aria-pressed')==='true')return;
- setView(view);
- const url=new URL(location.href);
- if(view==='grc')url.searchParams.delete('view');
- else url.searchParams.set('view',view);
- if(location.protocol.startsWith('http'))history.replaceState(null,'',url);
+for (const view of views)
+  $(view).onclick = () => {
+    if ($(view).getAttribute('aria-pressed') === 'true') return;
+    setView(view);
+    const url = new URL(location.href);
+    if (view === 'interlinear' && !$('lineage')) url.searchParams.delete('view');
+    else url.searchParams.set('view', view);
+    if (location.protocol.startsWith('http')) history.replaceState(null, '', url);
+  };
+const requested = new URLSearchParams(location.search).get('view');
+setView(views.includes(requested) ? requested : 'interlinear');
+window.addEventListener('resize', () => {
+  if (pinned) reflow();
+});
+$('verses').onchange = () => {
+  document.body.classList.toggle('clean', !$('verses').checked);
+  reflow();
 };
-const requested=new URLSearchParams(location.search).get('view');
-if(views.includes(requested))setView(requested);
-window.addEventListener('resize',()=>{if(pinned)reflow()});
-$('verses').onchange=()=>{document.body.classList.toggle('clean',!$('verses').checked);reflow()};
-$('follow').onchange=()=>{clearTimeout(timer);if($('follow').checked&&pinned)reveal(pinned)};
-$('phrases').onchange=()=>{
- document.body.classList.toggle('fine',$('phrases').checked);
- if(pinned){selectedLink='';pinned=hostUnit(pinned);paint(pinned)}
- else clear();
+$('follow').onchange = () => {
+  clearTimeout(timer);
+  if ($('follow').checked && pinned) reveal(pinned);
 };
-function explore(key){
- if(!Object.hasOwn(links,key)){clear();return}
- $('phrases').checked=true;
- document.body.classList.add('fine');
- selectedLink=key;
- const first=links[key].parts[0].parent;
- pinned=bits.find(el=>visible(el)&&ids(el).includes(key)&&hostUnit(el).dataset.key===first);
- paint(pinned);
- reveal(pinned,true);
- const box=pinned.getBoundingClientRect();
- if(box.left<0||box.right>innerWidth)reader.scrollLeft+=box.left-22;
+if (!layers)
+  $('phrases').onchange = () => {
+    document.body.classList.toggle('fine', $('phrases').checked);
+    if (pinned) {
+      selectedLink = '';
+      pinned = hostUnit(pinned);
+      paint(pinned);
+    } else clear();
+  };
+function explore(key) {
+  if (!Object.hasOwn(links, key)) {
+    clear();
+    return;
+  }
+  if (!layers) $('phrases').checked = true;
+  if (!layers || activeLayers.includes('verbal')) document.body.classList.add('fine');
+  selectedLink = key;
+  const first = links[key].parts[0].parent;
+  pinned = targets.find(
+    (el) => visible(el) && ids(el).includes(key) && hostUnit(el).dataset.key === first,
+  );
+  paint(pinned);
+  reveal(pinned, true);
+  const box = pinned.getBoundingClientRect();
+  if (box.left < 0 || box.right > innerWidth) reader.scrollLeft += box.left - 22;
 }
-$('explore').onchange=e=>explore(e.target.value);
-window.addEventListener('hashchange',()=>explore(location.hash.slice(1)));
-if(location.hash)explore(location.hash.slice(1));
-$('info').onclick=()=>$('guide').showModal();
-$('close').onclick=()=>$('guide').close();
+$('explore').onchange = (e) => explore(e.target.value);
+if (layers) startLayers();
+else {
+  window.addEventListener('hashchange', () => explore(location.hash.slice(1)));
+  if (location.hash) explore(location.hash.slice(1));
+}
+$('info').onclick = () => $('guide').showModal();
+$('close').onclick = () => $('guide').close();
+
+const at = new URLSearchParams(location.search).get('at');
+if (at && !location.hash) {
+  const first = units.find((el) => el.dataset.key.startsWith(at + '-'));
+  if (first) {
+    // A verse may introduce several generations. Focus the selected word without
+    // activating the broader passage alignment of its whole clause.
+    const word = Number(new URLSearchParams(location.search).get('word'));
+    const offset = word - Number(at.split('.')[1]);
+    const selected = word > 0 && first.querySelectorAll('ruby')[offset];
+    if (!selected) {
+      pin(first);
+    } else {
+      selected.classList.add('selected-name');
+      const remove = () => selected.classList.remove('selected-name');
+      document.addEventListener('pointerdown', remove, { once: true });
+      document.addEventListener('keydown', remove, { once: true });
+    }
+    const panel = first.closest('.text');
+    panel.scrollTop += first.getBoundingClientRect().top - panel.getBoundingClientRect().top - 15;
+    reader.scrollLeft = first.closest('article').offsetLeft;
+  }
+}
 </script>
 </body></html>

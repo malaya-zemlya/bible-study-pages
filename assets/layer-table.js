@@ -1,18 +1,22 @@
 const grid = $('grid');
 let pinned = null;
-function comparisonRows() {
-  return Object.entries(links).map(([id, item], i) => ({
-    n: i + 1,
-    title: item.title,
-    note: item.note,
-    cols: D.codes.map((code) =>
-      item.parts.filter((p) => p.account === code).map((p) => ({ ...p, id })),
-    ),
-  }));
+function comparisonRows(narrativeRows) {
+  return activeLayers.flatMap((kind) => {
+    if (kind === 'narrative') return narrativeRows.map((row) => ({ ...row, kind }));
+    return Object.entries(layers[kind]).map(([id, item], i) => ({
+      kind,
+      n: i + 1,
+      title: item.title,
+      note: item.note,
+      cols: D.codes.map((code) =>
+        item.parts.filter((p) => p.account === code).map((p) => ({ ...p, id })),
+      ),
+    }));
+  });
 }
 function excerpt(p) {
   const s = C[p.parent];
-  const verbal = layer === 'verbal';
+  const verbal = layerOf.get(p.id) === 'verbal';
   const ref = verbal
     ? p.start_ref + (p.start_ref === p.end_ref ? '' : '–' + p.end_ref.split('!')[1])
     : s.ref;
@@ -30,26 +34,56 @@ function excerpt(p) {
   );
 }
 function refreshLayer() {
-  pin(null);
-  const narrative = layer === 'narrative';
+  const narrative = activeLayers.includes('narrative');
   $('order').closest('label').hidden = !narrative;
-  $('shared').closest('label').hidden = !narrative || !Object.keys(links).length;
-  $('layerNote').textContent = layerHelp[layer];
-  $('download').href = (narrative ? 'concordance' : layer) + '.csv';
-  $('download').textContent = layer[0].toUpperCase() + layer.slice(1) + ' CSV ↓';
+  $('shared').closest('label').hidden = !narrative || !Object.keys(layers.narrative).length;
+  $('layerNote').textContent =
+    activeLayers.length === 1
+      ? layerHelp[activeLayers[0]]
+      : activeLayers.length
+        ? 'Each layer has its own rows. Order and shared rows apply to Narrative.'
+        : 'Select a layer to show comparisons.';
+  const download = $('download');
+  for (const extra of document.querySelectorAll('a.extra-download')) extra.remove();
+  download.hidden = !activeLayers.length;
+  let last = download;
+  for (const [i, name] of activeLayers.entries()) {
+    const link = i ? document.createElement('a') : download;
+    link.href = (name === 'narrative' ? 'concordance' : name) + '.csv';
+    link.textContent = layerLabel(name) + ' CSV ↓';
+    if (i) {
+      link.className = 'extra-download';
+      last.after(link);
+    }
+    last = link;
+  }
+  $('jump').disabled = !activeLayers.length;
   render();
-  if (scrollY > $('bar').offsetTop) window.scrollTo(0, $('bar').offsetTop);
+  if (!activeLayers.length) window.scrollTo(0, 0);
+  else if (scrollY > $('bar').offsetTop) window.scrollTo(0, $('bar').offsetTop);
 }
 function highlight(source) {
   for (const el of grid.querySelectorAll('.lit')) el.classList.remove('lit', 'source');
   if (!source) return;
+  // A phrase can be part of a narrative row and several themes. Follow the
+  // source span across sections without propagating to further neighbours.
+  const key = source.dataset.key;
+  const kind = source.closest('tbody').dataset.kind;
+  const linked = new Set();
   for (const el of grid.querySelectorAll('.entry')) {
-    const same =
-      layer === 'narrative'
-        ? el === source ||
-          ('event-' + C[source.dataset.key].row in links &&
-            C[el.dataset.key].row === C[source.dataset.key].row)
-        : el.dataset.id === source.dataset.id;
+    if (el.dataset.key !== key) continue;
+    if (
+      el.dataset.id &&
+      (el.closest('tbody').dataset.kind !== kind || el.dataset.id === source.dataset.id)
+    )
+      linked.add(el.dataset.id);
+  }
+  for (const el of grid.querySelectorAll('.entry')) {
+    const same = el.dataset.id
+      ? linked.has(el.dataset.id)
+      : el.dataset.key === key ||
+        (Object.hasOwn(layers.narrative, 'event-' + C[key].row) &&
+          C[el.dataset.key].row === C[key].row);
     if (same) el.classList.add('lit');
   }
   source.classList.add('source');
@@ -97,7 +131,7 @@ $('jump').onchange = (e) => {
 function explore(id) {
   const item =
     grid.querySelector('[data-id="' + id + '"]') ||
-    grid.querySelector('[data-key="' + links[id].parts[0].parent + '"]');
+    grid.querySelector('tbody[data-kind=narrative] [data-key="' + links[id].parts[0].parent + '"]');
   if (item) jump(item.closest('tbody'));
 }
 startLayers();
