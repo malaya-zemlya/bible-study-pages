@@ -11,11 +11,9 @@
 }
 #grid .lit {
   background: #ffe6a0;
-  box-shadow: 0 0 0 0.06em #ffe6a0;
 }
 #grid .lit.source {
   background: #bce6d4;
-  box-shadow: 0 0 0 0.06em #bce6d4;
 }
 #grid .entry:has(.lit) {
   background: #faf8f0;

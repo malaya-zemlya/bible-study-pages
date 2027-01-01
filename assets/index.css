@@ -2,14 +2,14 @@ body {
   margin: 0;
   background: var(--page);
   font:
-    16px/1.55 system-ui,
+    14px/1.4 system-ui,
     sans-serif;
   color: var(--ink);
 }
 main,
 header,
 footer {
-  width: min(1120px, 90%);
+  width: min(1180px, 94%);
   margin: auto;
 }
 header,
@@ -19,13 +19,13 @@ nav,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 header {
-  padding: 22px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
-  font: 24px var(--serif);
+  font: 20px var(--serif);
 }
 a {
   color: var(--green);
@@ -43,20 +43,20 @@ summary:focus-visible {
 header nav,
 nav {
   font:
-    600 14px system-ui,
+    600 12px system-ui,
     sans-serif;
   line-height: 1.45;
 }
 h1,
 h2,
 .num {
-  font: normal clamp(52px, 7vw, 92px)/1 var(--serif);
+  font: normal 2.25rem/1 var(--serif);
   letter-spacing: -0.045em;
   margin: 0;
 }
 h2,
 .num {
-  font-size: clamp(26px, 3vw, 37px);
+  font-size: 1.35rem;
   letter-spacing: -0.026em;
   line-height: 1.12;
 }
@@ -70,98 +70,97 @@ h2 a {
   font:
     bold 11px/1.4 system-ui,
     sans-serif;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.07em;
   color: var(--red);
   text-transform: uppercase;
 }
 .hero {
   display: grid;
   grid-template-columns: 1fr 0.85fr;
-  gap: 6%;
-  padding: 52px 0 36px;
+  gap: 3%;
+  padding: 15px 0;
   align-items: center;
 }
 .hero p {
-  font: 21px/1.45 var(--serif);
-  margin: 18px 0 0;
-  max-width: 43ch;
+  font: 1.025rem/1.35 var(--serif);
+  margin: 7px 0 0;
+  max-width: 65ch;
 }
 .meta,
 .ref {
-  margin-bottom: 9px;
+  margin-bottom: 4px;
 }
 .num {
   color: var(--red);
 }
 figure {
-  background: #174c40;
-  color: white;
-  padding: 28px 32px;
+  border-left: 1px solid var(--line);
+  padding: 2px 0 2px 20px;
   margin: 0;
-  border-radius: 5px;
 }
 figure a,
 figure .meta {
-  color: #f6dca7;
+  color: var(--green);
 }
 figure p {
-  font: 18px/1.5 var(--serif) !important;
+  text-wrap: pretty;
+  font: 14px/1.3 var(--serif) !important;
 }
 .sample {
   justify-content: start;
-  gap: 16px;
-  margin: 16px 0;
+  gap: 10px;
+  margin: 5px 0;
 }
 .sample b {
-  font: 24px var(--serif);
+  font: 20px var(--serif);
   text-align: center;
 }
 .sample small {
   display: block;
   font:
-    13px system-ui,
+    12px system-ui,
     sans-serif;
-  color: #e0eadc;
+  color: var(--faint);
   margin-top: 5px;
 }
 .bar {
   color: var(--green);
-  padding: 12px 0;
+  padding: 7px 0;
   border-block: 1px solid #98a99b;
 }
 article {
   display: grid;
-  grid-template-columns: 65px 1fr 166px;
-  gap: 25px;
+  grid-template-columns: 36px 1fr 148px;
+  gap: 15px;
   border-bottom: 1px solid var(--line);
-  padding: 28px 0;
+  padding: 13px 0;
 }
 article nav {
   align-items: stretch;
   flex-direction: column;
   justify-content: start;
-  gap: 13px;
-  padding-top: 8px;
+  gap: 7px;
+  padding-top: 3px;
 }
 article nav a:first-child {
   background: var(--green);
   color: white;
   text-decoration: none;
-  padding: 11px 15px;
-  border-radius: 4px;
+  padding: 6px 10px;
+  border-radius: 3px;
 }
 article nav a:first-child:hover {
   background: #356353;
 }
 article p {
-  margin: 10px 0;
-  max-width: 70ch;
+  margin: 4px 0;
+  max-width: 100ch;
 }
 .source,
 details,
 footer {
   color: #4f6157;
-  font-size: 14px;
+  font-size: 13px;
 }
 summary {
   color: var(--green);
@@ -169,22 +168,23 @@ summary {
   width: fit-content;
 }
 section {
-  padding: 30px 0;
+  padding: 12px 0;
   max-width: 85ch;
 }
 footer {
   border-top: 1px solid var(--line);
-  padding: 20px 0 45px;
+  padding: 12px 0 20px;
   overflow-wrap: anywhere;
 }
 @media (max-width: 760px) {
   .hero {
     display: block;
-    padding: 24px 0;
+    padding: 12px 0;
   }
   figure {
-    margin-top: 24px;
-    padding: 20px;
+    margin-top: 12px;
+    border-left: 0;
+    padding: 0;
   }
   article {
     grid-template-columns: 32px 1fr;
@@ -201,7 +201,7 @@ footer {
     padding: 9px;
   }
   .num {
-    font-size: 24px;
+    font-size: 20px;
   }
   header {
     font-size: 21px;
@@ -224,7 +224,7 @@ footer {
 }
 .register li {
   border-bottom: 1px solid var(--line);
-  padding: 7px 0;
+  padding: 4px 0;
 }
 .register span {
   color: var(--rust);
@@ -233,11 +233,11 @@ footer {
   width: 6em;
 }
 .register h3 {
-  font: 26px var(--serif);
+  font: 21px var(--serif);
   margin: 12px 0;
 }
 details.map {
-  padding: 16px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   font-size: 16px;
 }
@@ -246,7 +246,7 @@ details.map {
     display: block;
   }
   h1 {
-    font-size: 48px;
+    font-size: 1.9rem;
   }
 }
 .single-label {
@@ -254,7 +254,7 @@ details.map {
   padding: 2px 7px;
   background: #e5efe9;
   color: #1c574a;
-  border-radius: 4px;
+  border-radius: 3px;
   font: 600 12px/1.5 system-ui;
   text-transform: none;
   letter-spacing: normal;

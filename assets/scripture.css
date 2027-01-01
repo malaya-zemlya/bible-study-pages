@@ -19,10 +19,10 @@ body[data-lang='grc'] [data-code='HB'] .text p {
   unicode-bidi: isolate;
 }
 .interlinear [lang='he'] ruby {
-  line-height: 1.55;
+  line-height: 1.4;
 }
 .interlinear [lang='he'] rt {
-  font-size: clamp(12px, 0.64em, 16px);
+  font-size: 0.72rem;
 }
 .section:first-child {
   border: 0;
@@ -36,11 +36,11 @@ article:nth-of-type(n + 5) h2 {
   background: #f6eee1;
 }
 .spread h2 {
-  height: 92px;
+  min-height: 4.1rem;
 }
 @media (max-width: 1150px) {
   .spread h2 {
-    font-size: 21px;
+    font-size: 1.1rem;
   }
   .spread h2 small {
     font-size: 12px;
@@ -48,12 +48,12 @@ article:nth-of-type(n + 5) h2 {
 }
 @media (max-width: 680px) {
   .spread h2 {
-    height: 75px;
+    min-height: 4.1rem;
   }
 }
 .greek[lang='he'] {
   text-align: right;
-  font-size: clamp(20px, 1.55vw, 26px);
+  font-size: 1.15rem;
   line-height: 1.75;
 }
 @media (max-width: 1079px) {
